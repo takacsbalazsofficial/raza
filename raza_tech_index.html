@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Villamos Gép adatok – RAza Tech</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2563eb"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.DP=e})</script>
+<style>
+:root{--bg:#eff6ff;--w:#fff;--soft:#f8fafc;--b1:#dbeafe;--b2:#bfdbfe;--b6:#2563eb;--b7:#1d4ed8;--b8:#1e40af;--tx:#0f172a;--mu:#475569;--bd:#cbd5e1;--red:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45;font-size:15px}
+button{cursor:pointer;border:0;background:none;font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;font-weight:700;font-size:.85rem;border:1px solid var(--bd);background:var(--w)}
+.btn:hover{border-color:var(--b6)}.p{background:var(--b6);color:#fff;border-color:var(--b6)}.d{color:var(--red);border-color:#fecaca;background:#fef2f2}.g{background:#059669;color:#fff;border-color:#059669}
+.fc{width:100%;padding:9px 11px;border:1.5px solid var(--bd);border-radius:10px;background:var(--w);font:inherit;color:inherit}
+.fc:focus{outline:0;border-color:var(--b6)}label{display:block;font-weight:700;font-size:.82rem;margin:8px 0 4px}
+#hdr{position:sticky;top:0;z-index:40;background:var(--w);border-bottom:2px solid var(--b2);padding:6px 10px;transition:transform .2s;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sp{justify-content:space-between}
+main{max-width:1100px;margin:0 auto;padding:12px 10px 70px}
+.panel{background:var(--w);border:1.5px solid var(--b1);border-radius:16px;padding:14px;margin-bottom:14px}
+h2{font-size:1.05rem;margin-bottom:10px}.crumb{font-size:.8rem;color:var(--mu);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--w);border:2px solid var(--b2);border-radius:16px;padding:14px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;font-weight:800;cursor:pointer}
+.card:hover{border-color:var(--b6)}.card small{color:var(--mu);font-weight:600}.card .ic{font-size:1.7rem}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border:1px solid var(--b1);border-radius:12px;padding:10px;margin-bottom:8px;cursor:pointer}
+.item img{width:56px;height:44px;object-fit:cover;border-radius:8px}
+.tag{display:inline-block;background:var(--b1);color:var(--b8);border-radius:99px;padding:1px 9px;font-size:.74rem;font-weight:700;margin:2px 3px 0 0;cursor:pointer}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin:8px 0}
+.gal div{position:relative;aspect-ratio:4/3}.gal img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1.5px solid var(--b2);cursor:zoom-in}
+.gal .x{position:absolute;top:3px;right:3px;background:var(--red);color:#fff;border-radius:99px;width:22px;height:22px;font-size:.75rem}
+table{width:100%;border-collapse:collapse}td{padding:7px 8px;border-bottom:1px solid var(--b1);font-size:.9rem}td:first-child{font-weight:700;color:var(--b8);width:40%}
+.fr{display:grid;grid-template-columns:1fr 1.2fr auto auto;gap:6px;margin-bottom:6px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.tabs .on{background:var(--b6);color:#fff}
+.res{background:var(--b1);border-radius:10px;padding:10px;margin-top:8px;font-size:.9rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.pill{font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--b1);color:var(--b8);text-transform:uppercase}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:90;display:none;flex-direction:column}
+#lb .bar{display:flex;gap:6px;justify-content:center;padding:10px;color:#fff}
+#lb .st{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center}
+#lb img{max-width:100%;max-height:100%;object-fit:contain}#lb img.z{max-width:none;max-height:none;width:180%}
+.auth{max-width:440px;margin:6vh auto;padding:0 12px}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:6px}
+#toast div{background:var(--w);border-left:5px solid var(--b6);padding:9px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);font-weight:700;font-size:.85rem}#toast .err{border-color:var(--red)}
+.card{position:relative;overflow:hidden}.card .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;z-index:0}.card>*:not(.bg){position:relative;z-index:1}
+.ctl{position:absolute!important;top:4px;left:4px;right:4px;display:flex;gap:3px;justify-content:center;z-index:5}.mb{background:var(--w);border:1px solid var(--b2);border-radius:8px;width:30px;height:30px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:95;display:flex;align-items:center;justify-content:center;padding:12px}
+#fs{position:fixed;inset:0;background:var(--bg);z-index:80;display:none;overflow:auto}.fsb{position:sticky;top:0;background:var(--w);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid var(--b2);z-index:2}.fsc{max-width:1000px;margin:0 auto;padding:12px}.fsc img{width:100%;border-radius:12px;margin:8px 0;cursor:zoom-in}.fsc td{font-size:1.05rem}
+@media print{body>*:not(#fs){display:none!important}#fs{position:static;display:block!important;overflow:visible}.fsb{display:none}.fsc img{break-inside:avoid}}
+.chat{display:grid;grid-template-columns:1fr 230px;gap:12px}@media(max-width:700px){.chat{grid-template-columns:1fr}.chat>div:last-child{order:-1}}
+.cm{height:55vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px;background:var(--soft);border-radius:12px}
+.msg{max-width:82%;background:var(--w);border:1px solid var(--b1);border-radius:12px;padding:6px 26px 6px 10px;align-self:flex-start;position:relative}.msg.me{align-self:flex-end;background:var(--b1)}
+.msg img{max-width:100%;border-radius:8px;margin:4px 0;cursor:zoom-in}.msg small{color:var(--mu);display:block}.msg .x{position:absolute;top:2px;right:2px;width:22px;height:22px;font-size:.7rem}
+.qrc{font-size:.7rem;font-weight:700;letter-spacing:.05em}.pu{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;cursor:pointer;border:1px solid transparent}.pu.on{background:var(--b1);border-color:var(--b2)}
+.emp{display:none;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:2px;max-height:200px;overflow:auto;background:var(--w);border:1px solid var(--b2);border-radius:10px;padding:6px;margin-top:6px}.ec{cursor:pointer;font-size:1.3rem;text-align:center;user-select:none}
+</style></head><body>
+<div id="app"></div><div id="lb"></div><div id="md"></div><div id="fs"></div><div id="toast"></div>
+<script type="module">
+/* =====================================================================
+   RAZA TECH – ÁTTEKINTÉS (magyarul)
+   Ez egyetlen HTML-fájl: a stílus a <style>, a logika ez a <script>.
+   • Adatok: a Firebase Firestore-ban (gépek, minták, kártyák, Tudástár,
+     hibajelentések, csevegés, eseménylog). Helyben (offline) a gyorsítótár őrzi.
+   • Belépés: Firebase Auth (e-mail/jelszó és Google). Új fiók alap rangja: Vendég.
+   • Rangok: Vendég (olvas), Tag (szerkeszt, csevegés), Admin (mindent, rangot állít).
+   • Fő nézetek: render() építi a fejlécet, main() a tartalmat, a nézetek a
+     viewHtml / subHtml / bookHtml / chatHtml / bugsHtml függvények.
+   • Állapot: a globális S objektum (S.view, S.machines, S.draft stb.).
+   • Új funkciót a megfelelő szakaszba, a meglévő függvények mellé írj.
+   • A mentés mindig a saveDb / setDoc hívással történik; új adatnál
+     a Firestore szabályban is engedélyezni kell a gyűjteményt.
+   ===================================================================== */
+
+let fbOk=true,fbErr='',initializeApp,getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,sendPasswordResetEmail,signOut,updateProfile,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,getFirestore,doc,getDoc,setDoc,deleteDoc,updateDoc,collection,onSnapshot,query,where;
+try{
+const V="https://www.gstatic.com/firebasejs/10.14.1/";
+const [m1,m2,m3]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
+({initializeApp}=m1);window.FA=m2;({getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,sendPasswordResetEmail,signOut,updateProfile}=m2);({initializeFirestore,persistentLocalCache,persistentMultipleTabManager,getFirestore,doc,getDoc,setDoc,deleteDoc,updateDoc,collection,onSnapshot,query,where}=m3);
+}catch(e){fbOk=false;fbErr=String(e&&e.message||e)}
+
+const CFG={apiKey:"AIzaSyCq8BLxqpq9wDVZYk4VDIUYkbc7hIJr3ls",authDomain:"villamos-adatok-razatech.firebaseapp.com",projectId:"villamos-adatok-razatech",storageBucket:"villamos-adatok-razatech.firebasestorage.app",messagingSenderId:"308918640292",appId:"1:308918640292:web:6c1b038ccaa75f9e6e5031"};
+let auth,db;if(fbOk){try{const fb=initializeApp(CFG);auth=getAuth(fb);auth.languageCode='hu';try{db=initializeFirestore(fb,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){db=getFirestore(fb)}}catch(e){fbOk=false;fbErr=String(e.message||e)}}
+
+const RAW=[{id:'gen',n:'Generátorok',i:'⚡',s:['12V','24V','Egyéb']},{id:'st',n:'Önindítók',i:'🔧',s:['12V','24V']},{id:'as',n:'Asszinkron motorok',i:'⚙️',s:['1 fázis (230V)','3 fázis (400V)']},{id:'cm',n:'Kommutátoros motorok',i:'🛠',s:['Ipari / kéziszerszám']},{id:'tr',n:'Transzformátorok',i:'🌀',s:['Egy- és háromfázisú']}];
+const CATS=RAW.map(c=>({...c,s:c.s.map((n,i)=>({id:String(i),n}))}));
+const cats=()=>S.cats||CATS;
+const BEAR=[[6000,10,26,8],[6200,10,30,9],[6201,12,32,10],[6202,15,35,11],[6203,17,40,12],[6303,17,47,14],[6004,20,42,12],[6204,20,47,14],[6304,20,52,15],[6205,25,52,15],[6305,25,62,17],[6206,30,62,16],[6306,30,72,19],[6207,35,72,17],[6307,35,80,21],[6208,40,80,18],[6308,40,90,23],[6210,50,90,20],[6021,105,160,26],[6034,170,260,42]];
+const WIRES=[.35,.4,.45,.5,.55,.6,.65,.7,.75,.8,.85,.9,.95,1,1.05,1.1,1.15,1.2,1.25,1.3,1.4,1.5,1.6,1.7,1.8,2];
+const ST=['Nyitott','Folyamatban','Javítva','Elutasítva'];
+
+const S={logs:[],dir:[],room:'all',cmo:new Date().toISOString().slice(0,7),kb:[],tt:'des',cats:null,cedit:false,u:null,p:null,users:[],machines:[],templates:[],bugs:[],view:'home',cat:null,sub:null,col:'machines',mid:null,edit:false,draft:null,q:'',tab:'login',bk:'bear',bf:'all'};
+let unsubs=[];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const toast=(m,t='')=>{const d=document.createElement('div');d.className=t;d.textContent=m;$('#toast').append(d);setTimeout(()=>d.remove(),3200)};
+const isAdmin=()=>S.p?.role==='admin',canEdit=()=>['member','admin'].includes(S.p?.role);
+const roleN=r=>({admin:'Admin',member:'Tag'}[r]||'Vendég');
+const errMsg=e=>({'auth/invalid-credential':'Hibás e-mail vagy jelszó.','auth/wrong-password':'Hibás jelszó.','auth/user-not-found':'Nincs ilyen fiók.','auth/email-already-in-use':'Ez az e-mail már regisztrálva van.','auth/weak-password':'A jelszó legalább 6 karakter legyen.','auth/invalid-email':'Érvénytelen e-mail.','auth/unauthorized-domain':'Ez a domain nincs engedélyezve a Firebase Authorized domains listában.','auth/operation-not-allowed':'Ez a belépési mód nincs bekapcsolva a Firebase-ben.','permission-denied':'Nincs jogosultság (Firestore szabályok).'}[e.code]||('Hiba: '+(e.code||e.message)));
+const items=()=>S.col==='templates'?S.templates:S.col==='kb'?S.kb:S.machines;
+
+/* ---- BELÉPÉS / REGISZTRÁCIÓ ----
+   Mit csinál: a Firebase bejelentkezést kezeli, és profilt (rangot) tölt be.
+   Hol módosítsd: ensureProfile (új fiók alapadatai), A.login/A.register/A.google/A.reset. */
+/* ---------- AUTH ---------- */
+async function ensureProfile(u){
+  const r=doc(db,'users',u.uid),s=await getDoc(r);
+  if(s.exists())return s.data();
+  const p={uid:u.uid,name:u.displayName||(u.email||'').split('@')[0]||'Felhasználó',email:(u.email||'').toLowerCase(),role:'guest',banned:false,createdAt:Date.now()};
+  await setDoc(r,p);return p;
+}
+if(fbOk)onAuthStateChanged(auth,async u=>{
+  unsubs.forEach(f=>f());unsubs=[];
+  if(!u){S.u=null;S.p=null;S.view='home';render();return}
+  try{
+    const p=await ensureProfile(u);
+    if(p.banned){await signOut(auth);toast('Ez a fiók tiltva van.','err');return}
+    S.u=u;S.p=p;listen();render();addLog('Belépés');
+  }catch(e){toast(errMsg(e),'err');await signOut(auth)}
+});
+if(fbOk)getRedirectResult(auth).catch(e=>toast(errMsg(e),'err'));
+function listen(){
+  const L=(q,k)=>unsubs.push(onSnapshot(q,s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));soft()},e=>toast(errMsg(e),'err')));
+  LS('machines','machines');LS('templates','templates');setTimeout(()=>{purgeOld();purgeLogs();purgeChat()},4000);L(collection(db,'kb'),'kb');beat();L(collection(db,'dir'),'dir');unsubs.push(onSnapshot(doc(db,'meta','cats'),d=>{if(d.exists()){S.cats=d.data().list;soft()}},()=>{}));
+  L(isAdmin()?collection(db,'bugs'):query(collection(db,'bugs'),where('uid','==',S.u.uid)),'bugs');
+  if(isAdmin()){L(collection(db,'users'),'users');L(query(collection(db,'logs'),where('ts','>=',Date.now()-2*DAY)),'logs')}const t0=Date.now();unsubs.push(onSnapshot(query(collection(db,'chat'),where('members','array-contains',S.u.uid)),s=>{s.docChanges().forEach(c=>{if(c.type!=='added')return;const m=c.doc.data();if(m.ts<t0||m.uid===S.u.uid)return;if(S.view==='chat'&&S.room===m.uid)return;notifyPM(m)})},()=>{}));
+  unsubs.push(onSnapshot(doc(db,'users',S.u.uid),s=>{if(s.exists()){const old=S.p.role;S.p=s.data();if(S.p.banned)signOut(auth);else if(old!==S.p.role){listen();render()}}}));
+}
+const A=window.A={};
+A.login=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value)}catch(x){toast(errMsg(x),'err')}};
+A.register=async e=>{e.preventDefault();const n=$('#nm').value.trim(),m=$('#em').value.trim(),p=$('#pw').value;
+  if(!n)return toast('Add meg a neved!','err');if(p!==$('#pw2').value)return toast('A két jelszó nem egyezik!','err');
+  try{const c=await createUserWithEmailAndPassword(auth,m,p);await updateProfile(c.user,{displayName:n})}catch(x){toast(errMsg(x),'err')}};
+A.google=async()=>{const pr=new GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+  try{await signInWithPopup(auth,pr)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code))signInWithRedirect(auth,pr);else if(e.code!=='auth/popup-closed-by-user')toast(errMsg(e),'err')}};
+A.reset=async e=>{e.preventDefault();try{await sendPasswordResetEmail(auth,$('#em').value.trim());toast('Ha ehhez az e-mailhez jelszavas fiók tartozik, elküldtük a jelszócsere linket. Nézd a Spam mappát is. Google-fiókhoz nincs jelszó.')}catch(x){toast(errMsg(x),'err')}};
+A.logout=()=>signOut(auth);
+A.pw=async()=>{if(!S.u?.providerData.some(x=>x.providerId==='password'))return toast('Ez a fiók Google-belépést használ, nincs külön jelszava.','err');try{await sendPasswordResetEmail(auth,S.u.email);toast('Jelszócsere link elküldve: '+S.u.email)}catch(e){toast(errMsg(e),'err')}};
+A.tab=t=>{S.tab=t;render()};
+/* ---- FIÓK PANEL ----
+   Mit csinál: megmutatja a fiók adatait, és jelszócsere-linket küld e-mailben.
+   A jelszót nem lehet visszaküldeni: a Firebase csak a biztonságos (titkosított) formát tárolja. */
+/* Saját fiók törlése: két megerősítés (kérdés + a TÖRLÖM szó beírása).
+   Előbb a Firestore-adatok törlődnek, majd a belépési fiók. A feltöltött adatlapok megmaradnak. */
+A.selfDel=async()=>{
+  const u=S.u;if(!u)return;
+  if(!confirm('Biztosan törlöd a fiókodat? A feltöltött adatlapjaid megmaradnak, a belépésed megszűnik.'))return;
+  if(prompt('Az erősítéshez írd be pontosan: TÖRLÖM')!=='TÖRLÖM')return toast('Nem történt törlés','err');
+  try{
+    await deleteDoc(doc(db,'dir',u.uid)).catch(()=>{});
+    await deleteDoc(doc(db,'users',u.uid));
+    await window.FA.deleteUser(u);
+    A.mx();toast('A fiókod törölve');
+  }catch(e){
+    if(e.code==='auth/requires-recent-login')toast('Biztonsági okból jelentkezz be újra, majd töröld újra a fiókot.','err');
+    else toast(errMsg(e),'err');
+  }
+};
+A.acc=()=>{
+  const u=S.u;if(!u)return;
+  const pw=u.providerData.some(x=>x.providerId==='password');
+  const g=u.providerData.some(x=>x.providerId==='google.com');
+  const n=[...S.machines,...S.templates].filter(x=>x.uid===u.uid||(!x.uid&&x.by===S.p.name)).length;
+  const reg=u.metadata?.creationTime?new Date(u.metadata.creationTime).toLocaleDateString('hu-HU'):'–';
+  modal(`<h2>👤 Fiókom</h2>
+    <table>
+      <tr><td>Név</td><td>${esc(S.p.name)}</td></tr>
+      <tr><td>E-mail</td><td>${esc(u.email||'–')}</td></tr>
+      <tr><td>Rang</td><td>${roleN(S.p.role)}</td></tr>
+      <tr><td>Regisztráció</td><td>${reg}</td></tr>
+      <tr><td>Belépés módja</td><td>${[pw?'E-mail és jelszó':'',g?'Google':''].filter(Boolean).join(', ')||'–'}</td></tr>
+      <tr><td>Feltöltött adatlapok</td><td><b>${n} db</b></td></tr>
+    </table>
+    <div style="margin-top:12px">${pw
+      ?`<button class="btn p" onclick="A.pw()">🔑 Jelszócsere-link küldése e-mailben</button>
+        <p style="font-size:.8rem;color:var(--mu);margin-top:6px">A jelszavadat a rendszer nem tárolja olvasható formában, ezért nem tudjuk elküldeni. Az e-mailben kapott linkre kattintva új jelszót állíthatsz be.</p>`
+      :'<p>Google-fiókkal léptél be, ehhez nincs külön jelszó.</p>'}</div>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn d" onclick="A.selfDel()">🗑 Fiók törlése</button><button class="btn" onclick="A.mx()">Bezárás</button></div>`);
+};
+
+/* ---- FŐ MEGJELENÍTÉS ----
+   Mit csinál: render() a fejlécet és a keretet építi, main() a nézet tartalmát.
+   Hol módosítsd: a fejléc gombjai a render() függvényben, a nézetek a main()-ben. */
+/* ---------- RENDER ---------- */
+function soft(){if(S.view==='chat'&&!S.q.trim()){chatUsers();hdrUpd();return}if(S.edit||document.activeElement?.closest('main')?.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;hdrUpd();main()}
+function render(){
+  if(!S.p){$('#app').innerHTML=authHtml();return}
+  if(!$('#hdr'))$('#app').innerHTML=`<header id="hdr"><div class="row sp"><b style="cursor:pointer" onclick="A.go('home')">⚡ RAza <span style="color:var(--b6)">Tech</span></b><div class="row"><span style="font-size:.8rem;font-weight:700">${esc(S.p.name)}</span><span class="pill">${roleN(S.p.role)}</span>${isAdmin()?'<button class="btn" id="ceb" onclick="A.cetog()">🎨 Kártyák: KI</button>':''}${instBtn()}<button class="btn" onclick="A.acc()">👤 Fiók</button><button class="btn" onclick="A.logout()">Kilépés</button></div></div>
+  <div class="row"><button class="btn" onclick="A.go('home')">🏠</button><button class="btn" onclick="A.back()">←</button><button class="btn" onclick="A.go('book')">📚 Könyv</button><button class="btn" id="bugb" onclick="A.go('bugs')"></button><button class="btn" onclick="A.go('chat')">💬 Chat</button>
+  <button class="btn" onclick="A.qrScan()">▦ QR</button>${canEdit()?'<button class="btn" onclick="A.undo()" title="Visszavonás">↶</button><button class="btn" onclick="A.redo()" title="Előre">↷</button><button class="btn" id="trb" onclick="A.trashView()">🗑 Kuka</button>':''}<input id="sq" class="fc" style="flex:1;min-width:140px;padding:7px 10px" placeholder="🔍 Keresés: név, #tag, érték, jegyzet…" oninput="A.search(this.value)"></div></header><main id="main"></main>`;
+  hdrUpd();main();
+}
+function hdrUpd(){const tb=$('#trb');if(tb)tb.textContent='🗑 Kuka ('+(S.tm.length+S.tt.length)+')';const b=$('#bugb');if(b)b.textContent='🐛 Hibajelentés'+(isAdmin()&&S.bugs.some(x=>x.status==='Nyitott')?` (${S.bugs.filter(x=>x.status==='Nyitott').length})`:'')}
+let hist=[];
+A.go=(v,p={})=>{hist.push({v:S.view,cat:S.cat,sub:S.sub,col:S.col,mid:S.mid});Object.assign(S,{view:v,edit:false,draft:null,q:''},p);const s=$('#sq');if(s)s.value='';main();scrollTo(0,0)};
+A.back=()=>{if(S.q){S.q='';$('#sq').value='';return main()}const h=hist.pop();if(!h)return A.go('home');Object.assign(S,{view:h.v,cat:h.cat,sub:h.sub,col:h.col,mid:h.mid,edit:false,draft:null});main()};
+A.search=v=>{S.q=v;main()};
+function main(){
+  const m=$('#main');if(!m)return;
+  const c=cats().find(x=>x.id===S.cat);
+  const crumb={home:'Home',cat:'Home › '+(c?.n||''),sub:'Home › '+(c?.n||'')+' › '+(c?.s.find(x=>x.id==S.sub)?.n||''),machine:'Home › Adatlap',book:'Home › Könyv',bugs:'Home › Hibajelentés',chat:'Home › Csevegés',trash:'Home › Kuka'}[S.view]||'Home';
+  m.innerHTML=`<div class="crumb">${esc(S.q.trim()?'Keresés: '+S.q:crumb)}</div>`+(S.q.trim()?searchHtml():S.view==='cat'?catHtml():S.view==='sub'?subHtml():S.view==='machine'?(S.edit?editHtml():viewHtml()):S.view==='book'?bookHtml():S.view==='bugs'?bugsHtml():S.view==='chat'?chatHtml():S.view==='trash'?trashH():homeHtml());
+  if(S.view==='book'&&!S.q.trim())A.calc();
+  if(S.view==='machine'&&!S.edit&&!S.q.trim())qrDraw();
+  if(S.view==='chat'&&!S.q.trim()&&canEdit())chatSub();else if(S.cunsub){S.cunsub();S.cunsub=null;S.ckey=''}
+}
+function authHtml(){
+  const t=S.tab;
+  if(!fbOk)return `<div class="auth"><div class="panel"><h2>⚠ A Firebase nem tölt be</h2><p style="font-size:.9rem">Az oldal nem éri el a Firebase szervereit (gstatic.com). Ez előnézetben, fájlként megnyitva vagy blokkolt hálózaton előfordul. Hostold az oldalt (Firebase Hosting / GitHub Pages) és nyisd meg a saját címén.</p><p style="font-size:.75rem;color:var(--mu);margin-top:8px;word-break:break-all">${esc(fbErr)}</p></div></div>`;
+  return `<div class="auth"><div class="panel"><h1 style="font-size:1.3rem;margin-bottom:4px">Villamos Gép adatok <span style="color:var(--b6)">RAza Tech</span></h1><p style="color:var(--mu);font-size:.85rem;margin-bottom:12px">Jelentkezz be a folytatáshoz.</p>
+  <div class="tabs">${[['login','Belépés'],['register','Regisztráció'],['forgot','Elfelejtett jelszó']].map(([k,n])=>`<button class="btn ${t===k?'p':''}" onclick="A.tab('${k}')">${n}</button>`).join('')}</div>
+  <button class="btn" style="width:100%;justify-content:center;padding:10px;margin-bottom:10px" onclick="A.google()">🔐 Folytatás Google-fiókkal</button>
+  <div style="text-align:center;color:var(--mu);font-size:.8rem;margin-bottom:6px">— vagy e-mail —</div>
+  <form onsubmit="A.${t==='forgot'?'reset':t}(event)">${t==='register'?'<label>Teljes név</label><input id="nm" class="fc" required>':''}
+  <label>E-mail</label><input id="em" class="fc" type="email" required autocomplete="email">
+  ${t!=='forgot'?`<label>Jelszó</label><input id="pw" class="fc" type="password" required minlength="6" autocomplete="${t==='login'?'current-password':'new-password'}">`:''}
+  ${t==='register'?'<label>Jelszó újra</label><input id="pw2" class="fc" type="password" required>':''}
+  <button class="btn p" style="width:100%;justify-content:center;padding:11px;margin-top:14px">${{login:'Bejelentkezés',register:'Regisztráció (Vendég rang)',forgot:'Visszaállító e-mail küldése'}[t]}</button></form><div style="margin-top:12px;text-align:center">${instBtn()}</div></div></div>`;
+}
+const tagsHtml=a=>(a||[]).map(t=>`<span class="tag" onclick="event.stopPropagation();A.tagSearch('${esc(t)}')">#${esc(t)}</span>`).join('');
+A.tagSearch=t=>{$('#sq').value='#'+t;A.search('#'+t)};
+function homeHtml(){
+  return `<div class="grid">${cats().map((c,i)=>cardH(c,`A.go('cat',{cat:'${c.id}'})`,S.machines.filter(m=>m.cat===c.id).length+' gép',c.id,null,i)).join('')}${S.cedit?`<div class="card" onclick="A.cEd('',null)"><div class="ic">+</div>Új kártya</div>`:''}<div class="card" onclick="A.go('book')"><div class="ic">📚</div>Könyv<small>Kalkulátorok</small></div><div class="card" onclick="A.go('chat')"><div class="ic">💬</div>Csevegés<small>Csoport és privát</small></div></div>
+  ${canEdit()?`<div class="panel"><div class="row sp"><h2>📋 Adatlap minták</h2><button class="btn p" onclick="A.newItem('templates')">+ Új minta</button><button class="btn" onclick="A.newRotor()">+ Forgórész minta</button></div>${S.templates.map(t=>`<div class="item" onclick="A.open('templates','${t.id}')"><div><b>${esc(t.name)}</b><div>${tagsHtml(t.tags)}</div></div><span>›</span></div>`).join('')||'<small>Még nincs minta.</small>'}</div>`:''}
+  ${isAdmin()?`<div class="panel"><h2>💾 Adatmentés</h2><div class="row"><button class="btn p" onclick="A.backup()">⬇ Mentés letöltése</button><label class="btn" style="margin:0">⬆ Visszatöltés<input type="file" accept=".json" hidden onchange="A.restore(event)"></label></div><small>A mentés az adatlapokat, mintákat, kártyákat, hibajelentéseket és a felhasználók listáját tartalmazza. Visszatöltéskor az adatlapok, minták és kártyák kerülnek vissza.</small></div><div class="panel"><div class="row sp"><h2>📜 Eseménylog</h2><button class="btn d" onclick="A.logClear()">Napló törlése</button></div>${logHtml()}</div><div class="panel"><h2>👥 Felhasználók</h2>${S.users.map(u=>`<div class="item" style="cursor:default"><div><b>${esc(u.name)}</b> ${u.banned?'<span class="pill" style="background:#fef2f2;color:var(--red)">Tiltva</span>':''}<div style="font-size:.78rem;color:var(--mu)">${esc(u.email)}</div></div><div class="row"><select class="fc" style="width:auto;padding:5px" onchange="A.role('${u.uid}',this.value)">${['guest','member','admin'].map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${roleN(r)}</option>`).join('')}</select><button class="btn" onclick="A.ban('${u.uid}',${!u.banned})">${u.banned?'Feloldás':'Tiltás'}</button></div></div>`).join('')}</div>`:''}`;
+}
+A.role=(id,r)=>updateDoc(doc(db,'users',id),{role:r}).then(()=>{toast('Rang frissítve','');addLog('Rang módosítva: '+id+' → '+r)}).catch(e=>toast(errMsg(e),'err'));
+A.ban=(id,b)=>{if(id===S.u.uid)return toast('Magadat nem tilthatod.','err');updateDoc(doc(db,'users',id),{banned:b}).then(()=>addLog((b?'Tiltás: ':'Tiltás feloldva: ')+id)).catch(e=>toast(errMsg(e),'err'))};
+const cardH=(c,go,sub,cid,sid,i)=>{const a=`'${cid}',${sid==null?'null':`'${sid}'`}`;return `<div class="card" style="${c.col?'background:'+esc(c.col):''}" onclick="${go}">${c.img?`<img class="bg" src="${c.img}">`:''}${S.cedit?`<div class="ctl"><button class="mb" onclick="event.stopPropagation();A.cMv(${a},${i},-1)">◀</button><button class="mb" onclick="event.stopPropagation();A.cMv(${a},${i},1)">▶</button><button class="mb" onclick="event.stopPropagation();A.cEd(${a})">✎</button><button class="mb" onclick="event.stopPropagation();A.cDel(${a})">🗑</button></div>`:''}${c.iimg?`<img src="${c.iimg}" style="width:44px;height:44px;object-fit:contain">`:`<div class="ic">${esc(c.i||'')}</div>`}${esc(c.n)}<small>${sub}</small></div>`};
+function catHtml(){const c=cats().find(x=>x.id===S.cat);if(!c)return '';return `<div class="grid">${c.s.map((x,i)=>cardH({...x,i:x.i||c.i},`A.go('sub',{sub:'${x.id}'})`,S.machines.filter(m=>m.cat===c.id&&m.sub==x.id).length+' gép',c.id,x.id,i)).join('')}${S.cedit?`<div class="card" onclick="A.cEd('${c.id}','new')"><div class="ic">+</div>Új alkategória</div>`:''}</div>`}
+function listHtml(arr,col='machines'){return arr.map(m=>`<div class="item" onclick="A.open('${col}','${m.id}')"><div style="display:flex;gap:10px;align-items:center">${m.images?.[0]?`<img src="${m.images[0]}">`:''}<div><b>${esc(m.name)}</b><div>${tagsHtml(m.tags)}</div></div></div><span>›</span></div>`).join('')||'<small>Nincs találat.</small>'}
+function subHtml(){
+  const c=cats().find(x=>x.id===S.cat);
+  return `<div class="panel"><div class="row sp"><h2>${esc(c.s.find(x=>x.id==S.sub)?.n)}</h2>${canEdit()?`<div class="row"><button class="btn p" onclick="A.newItem('machines')">+ Új adatlap</button><button class="btn" onclick="A.fromTpl()">📋 Mintából</button></div>`:''}</div>${listHtml(S.machines.filter(m=>m.cat===S.cat&&m.sub==S.sub))}</div>`;
+}
+function search(q,arr=S.machines){
+  const T=norm(q).split(/\s+/).map(t=>t.replace(/^#/,'')).filter(Boolean);
+  return arr.map(m=>{const n=norm(m.name),tg=(m.tags||[]).map(norm),f=norm((m.fields||[]).map(x=>x.key+' '+x.value).join(' ')),no=norm(m.note);let sc=0;
+    for(const t of T){let s=0;if(n.includes(t))s+=5;if(tg.includes(t))s+=6;else if(tg.some(x=>x.includes(t)))s+=3;if(f.includes(t))s+=3;if(no.includes(t))s+=1;if(!s)return{m,sc:0};sc+=s}
+    return{m,sc}}).filter(r=>r.sc).sort((a,b)=>b.sc-a.sc).map(r=>r.m);
+}
+function searchHtml(){const r=search(S.q);return `<div class="panel"><h2>${r.length} találat</h2>${listHtml(r)}</div>`}
+A.open=(col,id)=>{const isM=S.machines.some(x=>x.id===id);const isT=S.templates.some(x=>x.id===id);if(!isM&&!isT)return toast('Ez az adatlap már nem létezik','err');A.go('machine',{col:isM?'machines':'templates',mid:id})};
+const cur=()=>items().find(x=>x.id===S.mid);
+function viewHtml(){
+  const m=cur();if(!m)return '<div class="panel">Nem található.</div>';if(m.kind==='rotor')return rotorViewHtml(m);
+  return `<div class="panel"><div class="qrb" style="float:right;margin:0 0 8px 12px;text-align:center"></div><div class="row sp"><h2>${esc(m.name)}</h2><div class="row"><button class="btn" onclick="A.full()">⛶ Teljes nézet</button><button class="btn" onclick="A.prn()">🖨 Nyomtatás</button>${S.col==='machines'?`<button class="btn" onclick="A.copyTxt()">📋 Másolás</button>`:''}${canEdit()?`<button class="btn" onclick="A.dl('txt')">⬇ TXT</button><button class="btn" onclick="A.dl('json')">⬇ JSON</button>`:''}${canEdit()?`<button class="btn p" onclick="A.edit()">✎ Szerkesztés</button><button class="btn d" onclick="A.del()">🗑</button>`:''}</div></div>
+  <div>${tagsHtml(m.tags)}</div>
+    ${(m.rel||[]).length?`<div style="margin:6px 0"><small>Kapcsolódó adatlapok:</small> ${(m.rel||[]).map(id=>{const mm=S.machines.find(y=>y.id===id),tt=S.templates.find(y=>y.id===id),x=mm||tt;return x?`<span class="tag" style="background:#dbeafe;font-size:.85rem" onclick="A.open('','${id}')">🔗 ${esc(x.name)}</span>`:''}).join(' ')}</div>`:''}
+    ${tblH(m)}
+  ${m.note?`<div class="res" style="white-space:pre-wrap;background:var(--soft)">${esc(m.note)}</div>`:''}
+  ${m.images?.length?`<div class="gal">${m.images.map((s,i)=>`<div><img src="${s}" onclick="A.lb(${i})"></div>`).join('')}</div>`:''}</div>`;
+}
+A.full=()=>{const m=cur();if(!m)return;$('#fs').innerHTML=`<div class="fsb"><b>${esc(m.name)}</b><span class="row"><button class="btn" onclick="A.prn()">🖨 Nyomtatás</button><button class="btn p" onclick="A.fx()">✕ Bezárás</button></span></div><div class="fsc"><div class="qrb" style="float:right;margin:0 0 8px 12px;text-align:center"></div><div>${tagsHtml(m.tags)}</div>${tblH(m)}${m.note?`<div class="res" style="white-space:pre-wrap;margin-top:10px;font-size:1.05rem">${esc(m.note)}</div>`:''}${(m.images||[]).map((s,i)=>`<img src="${s}" onclick="A.lb(${i})">`).join('')}</div>`;$('#fs').style.display='block';scrollTo(0,0);qrDraw()};
+A.fx=()=>{$('#fs').style.display='none'};
+A.prn=()=>{A.full();setTimeout(()=>print(),400)};
+A.dl=fmt=>{if(!canEdit())return;const m=cur();if(!m)return;const txt=`RAza Tech – ${m.name}\nTagek: ${(m.tags||[]).join(', ')}\n\n${(m.fields||[]).map(f=>`- ${f.key}: ${f.value}`).join('\n')}\n\nJegyzet:\n${m.note||''}`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([fmt==='txt'?txt:JSON.stringify(m,null,2)],{type:fmt==='txt'?'text/plain;charset=utf-8':'application/json'}));a.download=(m.name||'adatlap').replace(/[^\w\-]+/g,'_')+'.'+fmt;a.click()};
+A.copyTxt=()=>{const m=cur();navigator.clipboard?.writeText(`${m.name}\n${(m.fields||[]).map(f=>f.key+': '+f.value).join('\n')}\n\n${m.note||''}`);toast('Másolva!')};
+/* lightbox */
+let lbS={i:0,z:false};
+A.lb=(i)=>{lbS={i,z:false};const src=(S.edit&&S.draft)?S.draft:cur();lbDraw(src?.images||[]);lbS.i=Math.min(i,(lbS.list.length||1)-1)};
+function lbDraw(list){const L=$('#lb');L.style.display='flex';lbS.list=list||lbS.list;
+  L.innerHTML=`<div class="bar"><button class="btn" onclick="A.lbn(-1)">◀</button><span style="padding-top:7px">${lbS.i+1}/${lbS.list.length}</span><button class="btn" onclick="A.lbn(1)">▶</button><button class="btn" onclick="A.lbz()">🔍</button><button class="btn p" onclick="A.lbx()">✕</button></div><div class="st"><img class="${lbS.z?'z':''}" src="${lbS.list[lbS.i]}" onclick="A.lbz()"></div>`}
+A.lbn=d=>{lbS.i=(lbS.i+d+lbS.list.length)%lbS.list.length;lbS.z=false;lbDraw()};A.lbz=()=>{lbS.z=!lbS.z;lbDraw()};A.lbx=()=>{$('#lb').style.display='none'};
+/* editor */
+const newDraft=(base={})=>({id:'i'+Date.now(),name:'',tags:[],images:[],note:'',fields:[{key:'',value:''}],cat:S.cat,sub:S.sub,isNew:true,...JSON.parse(JSON.stringify(base))});
+A.newItem=col=>{S.col=col;S.draft=newDraft();S.edit=true;S.view='machine';S.mid=S.draft.id;if(col!=='machines'){S.draft.cat=null;S.draft.sub=null}hist.push({v:col==='kb'?'book':'home',cat:S.cat,sub:S.sub,col:'machines',mid:null});main()};
+A.fromTpl=()=>{if(!S.templates.length)return A.newItem('machines');const n=prompt('Melyik mintából? Írd be a sorszámot (0 = üres):\n'+S.templates.map((t,i)=>(i+1)+'. '+t.name).join('\n'),'0');if(n===null)return;const t=S.templates[(parseInt(n)||0)-1];A.newItem('machines');if(t){S.draft=newDraft({...t,id:undefined,cat:S.cat,sub:S.sub});S.draft.id='i'+Date.now();S.mid=S.draft.id;main()}};
+A.edit=()=>{S.draft=JSON.parse(JSON.stringify(cur()));S.edit=true;main()};
+A.cancel=()=>{S.edit=false;S.draft=null;if(S.mid&&!cur())A.back();else main()};
+function editHtml(){S.draft.sections=S.draft.sections||[];if(S.draft.kind==='rotor')return rotorEditHtml();
+  const d=S.draft,all=[...new Set([...S.machines,...S.templates].flatMap(x=>x.tags||[]))].filter(t=>!d.tags.includes(t)).slice(0,14);
+  return `<div class="panel"><h2>${S.col==='templates'?'Minta':S.col==='kb'?'Bejegyzés':'Adatlap'} ${d.isNew?'létrehozása':'szerkesztése'}</h2>
+  <label>Megnevezés</label><input class="fc" value="${esc(d.name)}" oninput="S.draft.name=this.value">
+  <label>Tagek (vesszővel elválasztva)</label><input id="tagIn" class="fc" value="${esc(d.tags.join(', '))}" placeholder="bosch, 12v, 90a" oninput="S.draft.tags=A.parse(this.value)"><button class="btn" style="margin-top:6px" onclick="A.autoT()">🏷 Automatikus tagek az adatokból</button>
+  ${all.length?`<div style="margin-top:4px"><small>Gyakori tagek:</small> ${all.map(t=>`<span class="tag" onclick="A.addTag('${esc(t)}')">+ ${esc(t)}</span>`).join('')}</div>`:''}
+    <label>Blokk címe (átírható)</label><input class="fc" value="${esc(d.ftitle||'Műszaki adatok')}" oninput="S.draft.ftitle=this.value"><label>Műszaki adatok</label>${d.fields.map((f,i)=>`<div class="fr"><input class="fc" placeholder="Megnevezés" value="${esc(f.key)}" oninput="S.draft.fields[${i}].key=this.value"><input class="fc" placeholder="Érték" value="${esc(f.value)}" oninput="S.draft.fields[${i}].value=this.value"><button class="btn" title="Új sor ide" onclick="A.rIns(${i})">＋</button><button class="btn d" onclick="A.rmF(${i})">✕</button></div>`).join('')}
+  <button class="btn" onclick="S.draft.fields.push({key:'',value:''});main()">+ Sor</button>
+  ${(S.draft.sections||[]).map((sec,si)=>`<div class="sub-box" style="margin:8px 0"><div class="row sp"><input class="fc" style="flex:1" placeholder="Szakasz címe" value="${esc(sec.t)}" oninput="S.draft.sections[${si}].t=this.value"><button class="btn d" onclick="A.sDel(${si})">✕ szakasz</button></div>${sec.f.map((f,i)=>`<div class="fr"><input class="fc" placeholder="Megnevezés" value="${esc(f.key)}" oninput="S.draft.sections[${si}].f[${i}].key=this.value"><input class="fc" placeholder="Érték" value="${esc(f.value)}" oninput="S.draft.sections[${si}].f[${i}].value=this.value"><button class="btn" title="Új sor ide" onclick="A.sRowAt(${si},${i})">＋</button><button class="btn d" onclick="A.sRm(${si},${i})">✕</button></div>`).join('')}<button class="btn" onclick="A.sRow(${si})">+ Sor ebben a szakaszban</button></div>`).join('')}<button class="btn" onclick="A.sAdd()">+ Új szakasz</button><label>Jegyzet</label><textarea class="fc" rows="5" oninput="S.draft.note=this.value">${esc(d.note)}</textarea>
+  <div class="panel" style="margin:10px 0;padding:10px"><label>📷 Képek</label><div class="row"><label class="btn" style="margin:0">🔍 Fotó felismerése<input type="file" accept="image/*" capture="environment" hidden onchange="A.ocr(event)"></label><label class="btn" style="margin:0">📸 Fotó készítése<input type="file" accept="image/*" capture="environment" hidden onchange="A.img(event)"></label><label class="btn" style="margin:0">🖼 Képek kiválasztása<input type="file" accept="image/*" multiple hidden onchange="A.img(event)"></label></div>
+  <div class="gal">${d.images.map((s,i)=>`<div><img src="${s}" onclick="A.lb(${i})"><button class="x" onclick="A.rmImg(${i})">✕</button></div>`).join('')}</div>
+  </div><div class="panel" style="margin:10px 0;padding:10px"><label>🔗 Kapcsolódó adatlapok</label>
+  <input class="fc" placeholder="🔍 Keresés név vagy tag szerint…" oninput="A.relQ(this.value)">
+  <div class="row" style="margin-top:6px"><select id="relSel" class="fc" size="6" style="flex:1">${relOpts('')}</select><button class="btn" onclick="A.relAdd()">+ Hozzáad</button></div>
+  <div class="row" style="margin-top:6px">${(d.rel||[]).map((id,i)=>{const x=[...S.machines,...S.templates].find(y=>y.id===id);return x?`<span class="tag" style="font-size:.85rem">🔗 ${esc(x.name)} <b style="cursor:pointer;color:var(--red)" onclick="A.relDel(${i})">✕</b></span>`:''}).join('')}</div></div>
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" onclick="A.cancel()">Mégse</button><button class="btn g" onclick="A.save()">💾 Mentés</button></div></div>`;
+}
+function relOpts(q){const T=norm(q||'').split(/\s+/).filter(Boolean);const id=S.draft?.id;
+  return [...S.machines,...S.templates].filter(x=>x.id!==id&&(!T.length||T.every(t=>norm(x.name+' '+(x.tags||[]).join(' ')).includes(t)))).slice(0,300).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');}
+A.relQ=v=>{const e=$('#relSel');if(e)e.innerHTML=relOpts(v)};
+A.relAdd=()=>{const v=$('#relSel')?.value;if(!v)return;S.draft.rel=S.draft.rel||[];if(!S.draft.rel.includes(v))S.draft.rel.push(v);main()};
+A.relDel=i=>{S.draft.rel.splice(i,1);main()};
+A.parse=v=>[...new Set(v.split(',').map(t=>t.trim().replace(/^#/,'')).filter(Boolean))];
+A.autoT=()=>{S.draft.tags=[...new Set([...(S.draft.tags||[]),...autoTags(S.draft)])];toast("Tagek hozzáadva");main()};
+A.addTag=t=>{S.draft.tags.push(t);main()};
+A.rmF=i=>{S.draft.fields.splice(i,1);if(!S.draft.fields.length)S.draft.fields.push({key:'',value:''});main()};
+A.rIns=i=>{S.draft.fields.splice(i+1,0,{key:'',value:''});main()};
+A.sRowAt=(si,i)=>{S.draft.sections[si].f.splice(i+1,0,{key:'',value:''});main()};
+A.rmImg=i=>{S.draft.images.splice(i,1);main()};
+function compress(f,max=1100,q=.6){return new Promise(r=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',q))};im.src=u})}
+A.img=async e=>{const fs=[...e.target.files];e.target.value='';toast('Képek feldolgozása…');for(const f of fs)S.draft.images.push(await compress(f));main()};
+A.save=async()=>{
+  const d=S.draft;if(!d.name.trim())return toast('A megnevezés kötelező!','err');
+  const live=items().find(x=>x.id===d.id);
+  if(live&&!d.isNew&&(live.updatedAt||0)>(d.updatedAt||0)&&!confirm('Közben más módosította ezt az adatlapot. Felülírod a másik módosítást? (Mégse esetén előbb frissítsd az oldalt.)'))return;
+  d.tags=[...new Set([...A.parse($('#tagIn').value),...autoTags(d)])];d.fields=d.fields.filter(f=>f.key.trim()||f.value.trim());d.ftitle=(d.ftitle||'').trim()||'Műszaki adatok';d.sections=(d.sections||[]).map(x=>({t:(x.t||'').trim()||'Szakasz',f:(x.f||[]).filter(f=>f.key.trim()||f.value.trim())})).filter(x=>x.f.length);
+  const o={...d};delete o.isNew;o.code=o.code||newCode();o.name=o.name.trim();o.updatedAt=Date.now();o.by=S.p.name;o.uid=o.uid||S.u.uid;
+  if(JSON.stringify(o).length>950000)return toast('Túl sok/nagy kép egy adatlapon (max. kb. 6–8 kép). Törölj néhányat!','err');
+  const prevI=items().find(x=>x.id===o.id);const beforeI=prevI?JSON.parse(JSON.stringify(prevI)):null;try{await setDoc(doc(db,S.col,o.id),o);recUndo(S.col,o.id,beforeI,JSON.parse(JSON.stringify(o)));S.edit=false;S.draft=null;S.mid=o.id;S.machines=S.col==='machines'?[...S.machines.filter(x=>x.id!==o.id),o]:S.machines;S.templates=S.col==='templates'?[...S.templates.filter(x=>x.id!==o.id),o]:S.templates;S.kb=S.col==='kb'?[...S.kb.filter(x=>x.id!==o.id),o]:S.kb;toast('Mentve!');addLog('Adatlap mentve: '+o.name);main()}catch(e){toast(errMsg(e),'err')}
+};
+
+/* ---- KÖNYV (kalkulátorok) ----
+   Mit csinál: csapágy, huzal, trafó és Tudástár fülek. A számítások A.calc()-ból indulnak. */
+/* ---------- KÖNYV ---------- */
+const MAT={Cu:{r:.01724,d:8.96,J:3,jr:'folyamatos, 2,5–4',al:.0039,s:58,n:'Réz'},Al:{r:.0282,d:2.7,J:1.8,jr:'folyamatos, 1,5–2,4',al:.004,s:35.5,n:'Alumínium'}};
+const nearest=d=>WIRES.reduce((a,b)=>Math.abs(b-d)<Math.abs(a-d)?b:a);
+const N_=id=>parseFloat($('#'+id)?.value);
+const f2=(x,n=2)=>Number.isFinite(x)?x.toFixed(n).replace('.',','):'–';
+const sel=(id,o,v)=>`<select id="${id}" class="fc" onchange="A.calc()">${o.map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${n}</option>`).join('')}</select>`;
+const inp=(id,ph,v='')=>`<input id="${id}" class="fc" type="number" step="any" inputmode="decimal" placeholder="${ph}" value="${v}" oninput="A.calc()">`;
+const fld=(l,h)=>`<div style="flex:1;min-width:115px"><label>${l}</label>${h}</div>`;
+const MS=[['Cu','Réz'],['Al','Alumínium']];
+function bookHtml(){
+  const T=[['bear','⚙ Csapágy'],['wire','🧵 Huzal'],['trafo','🌀 Trafó'],['kb','📖 Tudástár']];
+  const body={bear:`<div class="two"><div><h2>Csapágyszám → méret</h2><input id="c1" class="fc" value="6205" inputmode="numeric" oninput="A.calc()"><div id="r1" class="res"></div></div>
+  <div><h2>Méret → csapágyszám</h2><div class="row"><input id="c2" class="fc" style="flex:1" type="number" placeholder="d (mm)" oninput="A.calc()"><input id="c3" class="fc" style="flex:1" type="number" placeholder="D (mm)" oninput="A.calc()"><input id="c4" class="fc" style="flex:1" type="number" placeholder="B (mm)" oninput="A.calc()"></div><div id="r2" class="res"></div></div></div>`,
+  wire:wireHtml(),trafo:trafoHtml(),
+  kb:`<div class="row sp"><h2>📖 Tudástár</h2>${canEdit()?`<button class="btn p" onclick="A.newItem('kb')">+ Új bejegyzés</button>`:''}</div><input class="fc" placeholder="🔍 Keresés a tudástárban…" oninput="A.kbq(this.value)"><div id="kbl" style="margin-top:10px">${listHtml(S.kb,'kb')}</div>`}[S.bk];
+  return `<div class="tabs">${T.map(([k,n])=>`<button class="btn ${S.bk===k?'p':''}" onclick="S.bk='${k}';main()">${n}</button>`).join('')}</div><div class="panel">${body}</div>`;
+}
+A.kbq=v=>{$('#kbl').innerHTML=listHtml(v.trim()?search(v,S.kb):S.kb,'kb')};
+S.wi=[{m:'Cu',t:'r',q:1,d:1.2,a:1.131,b:5,h:2,r:.3}];S.wo={n:2,m:'Al',t:'r',h:2,r:.3};
+const f4=x=>+(+x).toFixed(4);
+const wA=w=>w.t==='f'?w.b*w.h-(4-Math.PI)*w.r*w.r:(w.a>0?+w.a:Math.PI*(w.d/2)**2);
+const wi=(i,k,v,id)=>`<input ${id?`id="${id}"`:''} class="fc" type="number" step="any" inputmode="decimal" value="${v}" oninput="A.wi(${i},'${k}',this.value)">`;
+const wsel=(i,k,o,v)=>`<select class="fc" onchange="A.wi(${i},'${k}',this.value)">${o.map(([a,n])=>`<option value="${a}" ${a===v?'selected':''}>${n}</option>`).join('')}</select>`;
+const wosel=(k,o,v)=>`<select class="fc" onchange="A.wo('${k}',this.value)">${o.map(([a,n])=>`<option value="${a}" ${a===v?'selected':''}>${n}</option>`).join('')}</select>`;
+const woi=(k,v)=>`<input class="fc" type="number" step="any" inputmode="decimal" value="${v}" oninput="A.wo('${k}',this.value)">`;
+const KF=[['r','Kerek'],['f','Fazon']];
+const wRow=(w,i)=>`<div style="border:1.5px solid var(--b1);border-radius:12px;padding:8px;margin-bottom:8px;background:var(--soft)"><div class="row">${fld('Db',`<input class="fc" type="number" min="1" value="${w.q}" oninput="A.wi(${i},'q',this.value)">`)}${fld('Anyaga',wsel(i,'m',MS,w.m))}${fld('Fajtája',wsel(i,'t',KF,w.t))}${S.wi.length>1?`<button class="btn d" style="margin-top:22px" onclick="A.wdel(${i})">✕</button>`:''}</div>${w.t==='f'?`<div class="row">${fld('Szélesség b (mm)',wi(i,'b',w.b))}${fld('Magasság a (mm)',wi(i,'h',w.h))}${fld('Lekerekítés r (mm)',wi(i,'r',w.r))}</div>`:`<div class="row">${fld('Átmérő ⌀ (mm)',wi(i,'d',f4(w.d),'wd'+i))}${fld('Keresztmetszet (mm²)',wi(i,'a',f4(w.a),'wa'+i))}</div>`}</div>`;
+const wireHtml=()=>`<div class="two"><div><h2>⬅ Kiinduló huzalok</h2>${S.wi.map(wRow).join('')}<button class="btn" onclick="A.wadd()">+ Újabb huzal</button><div id="wl" style="margin-top:12px"></div></div>
+<div><h2>Eredmény ➡</h2><div class="row">${fld('Hányfelé osszuk? (1 = egyesítés)',`<input class="fc" type="number" min="1" value="${S.wo.n}" oninput="A.wo('n',this.value)">`)}${fld('Milyen anyagra',wosel('m',MS,S.wo.m))}${fld('Milyen fajtára',wosel('t',KF,S.wo.t))}</div><div id="wr" style="margin-top:12px"></div></div></div><small>Átszámítás azonos ellenállásra (azonos hosszon, párhuzamos huzalokra). Értékek 20 °C-on, tájékoztató jellegűek.</small>`;
+A.wadd=()=>{S.wi.push({m:'Cu',t:'r',q:1,d:1,a:.7854,b:5,h:2,r:.3});main()};
+A.wdel=i=>{S.wi.splice(i,1);main()};
+A.wi=(i,k,v)=>{const w=S.wi[i];if(k==='m'||k==='t'){w[k]=v;return k==='t'?main():A.calc()}
+  w[k]=parseFloat(v)||0;
+  if(k==='d'){w.a=Math.PI*(w.d/2)**2;const e=$('#wa'+i);if(e)e.value=f4(w.a)}
+  if(k==='a'){w.d=2*Math.sqrt(w.a/Math.PI);const e=$('#wd'+i);if(e)e.value=f4(w.d)}
+  A.calc()};
+A.wo=(k,v)=>{S.wo[k]=(k==='m'||k==='t'||k==='fx')?v:parseFloat(v)||0;if(k==='t'||k==='fx')return main();A.calc()};
+const winfo=L=>{
+  const rows=L.map(x=>{const M=MAT[x.m],R=M.r/x.A;return `<div style="border:1px solid var(--b1);border-radius:10px;padding:6px 8px;margin-bottom:6px;background:var(--w)"><b>${x.q}× ${M.n}, ${x.txt}</b><table>
+<tr><td>Méretek</td><td>${x.dim||''}</td></tr><tr><td>Keresztmetszet</td><td>${f2(x.A,4)} mm²${x.q>1?` (együtt ${f2(x.A*x.q,4)} mm²)`:''}</td></tr>
+<tr><td>Fajlagos ellenállás</td><td>${f2(M.r*1e3,2)}·10⁻³ Ω·mm²/m (${f2(M.s,1)} MS/m)</td></tr>
+<tr><td>Ellenállás / méter</td><td>${f2(R*1e3,3)} mΩ/m (20 °C) • ${f2(R*1e3*(1+M.al*55),3)} mΩ/m (75 °C)</td></tr>
+<tr><td>Ellenállás 100 m-en</td><td>${f2(R*100,4)} Ω</td></tr>
+<tr><td>Tömeg</td><td>${f2(x.A*M.d,3)} g/m • ${f2(1000/(x.A*M.d),1)} m/kg</td></tr>
+<tr><td>Kerület</td><td>${f2(x.per,2)} mm</td></tr>
+<tr><td>Max. áramsűrűség</td><td>~${f2(M.J,1)} A/mm² (${M.jr})</td></tr>
+<tr><td>Max. áram</td><td>~${f2(x.A*M.J,2)} A</td></tr></table></div>`}).join('');
+  const G=L.reduce((s,x)=>s+x.q*x.A/MAT[x.m].r,0),At=L.reduce((s,x)=>s+x.q*x.A,0),ms=L.reduce((s,x)=>s+x.q*x.A*MAT[x.m].d,0),Im=L.reduce((s,x)=>s+x.q*x.A*MAT[x.m].J,0);
+  return rows+(L.length>1||L[0].q>1?`<div class="res"><b>Együtt, párhuzamosan:</b> ${f2(At,4)} mm² • ${f2(1e3/G,3)} mΩ/m • ${f2(ms,2)} g/m • max ~${f2(Im,1)} A</div>`:'')};
+function wireCalc(){
+  const L=[];
+  S.wi.forEach(w=>{const A=wA(w);if(!(A>0)||!(w.q>0))return;const d=2*Math.sqrt(A/Math.PI);L.push({m:w.m,A,q:w.q,per:w.t==='f'?2*(w.b+w.h)-(8-2*Math.PI)*w.r:Math.PI*d,dim:w.t==='f'?`szélesség b = ${f2(w.b,2)} mm • magasság a = ${f2(w.h,2)} mm • lekerekítés r = ${f2(w.r,2)} mm`:`átmérő ⌀ = ${f2(d,3)} mm`,txt:w.t==='f'?`fazon ${f2(w.b,2)}×${f2(w.h,2)} mm, r=${f2(w.r,2)}`:`kerek ⌀${f2(d,3)} mm`})});
+  if(!L.length){$('#wl').textContent='Adj meg legalább egy huzalt.';$('#wr').textContent='';return}
+  $('#wl').innerHTML='<h2>ℹ Megadott huzalok adatai</h2>'+winfo(L);
+  const o=S.wo,Mt=MAT[o.m],n=Math.max(1,parseInt(o.n)||1),At=L.reduce((s,x)=>s+x.q*x.A/MAT[x.m].r,0)*Mt.r,As=At/n,A0=L.reduce((s,x)=>s+x.q*x.A,0);
+  let sum,it;
+  if(o.t==='f'){
+    // a fazon magasságát és lekerekítését a kiinduló fazon huzalból vesszük (alapérték: 2 mm, 0,3 mm)
+    const src=S.wi.find(w=>w.t==='f');const h=src?src.h:2,r=src?src.r:.3;
+    const bb=(As+(4-Math.PI)*r*r)/h;
+    sum=`Szükséges: <b>${n}× fazon, szélesség b = ${f2(bb,2)} mm, magasság a = ${f2(h,2)} mm</b> (r=${f2(r,2)} mm, a magasság és a lekerekítés a kiinduló fazon huzalból)`;
+    it=[{m:o.m,A:As,q:n,per:2*(bb+h)-(8-2*Math.PI)*r,dim:`szélesség b = ${f2(bb,2)} mm • magasság a = ${f2(h,2)} mm • lekerekítés r = ${f2(r,2)} mm`,txt:`fazon ${f2(bb,2)}×${f2(h,2)} mm, r=${f2(r,2)}`}];
+  }else{
+    const d=2*Math.sqrt(As/Math.PI),s=nearest(d),up=WIRES.find(x=>x>=d)||s,As2=Math.PI*(s/2)**2;
+    sum=`Szálanként ideális ⌀${f2(d,3)} mm<br>Legközelebbi szabványos: <b>${n}× ⌀${f2(s,2)} mm</b> (összes ${f2(n*As2,3)} mm², eltérés ${f2((n*As2/At-1)*100,1)}%)<br>Legközelebbi nem kisebb: ${n}× ⌀${f2(up,2)} mm${d>WIRES[WIRES.length-1]?'<br>⚠ Meghaladja a táblázat legnagyobb átmérőjét, oszd több szálra.':''}`;
+    it=[{m:o.m,A:As2,q:n,per:Math.PI*s,dim:`átmérő ⌀ = ${f2(s,2)} mm`,txt:`kerek ⌀${f2(s,2)} mm`}];
+  }
+  $('#wr').innerHTML=`<div class="res"><b>${Mt.n}</b>: szükséges összkeresztmetszet <b>${f2(At,3)} mm²</b> (a megadott ${f2(A0,3)} mm²-hez, ×${f2(At/A0,3)}), ${n} részre osztva ${f2(As,3)} mm²/szál<br>${sum}</div><h2 style="margin-top:12px">ℹ Eredmény huzalok adatai</h2>${winfo(it)}`;
+}
+/* ---- TRAFÓSZÁMÍTÁS ----
+   Mit csinál: a bemenő adatokból számolja a teljesítményt, áramokat, menetszámokat,
+   huzalátmérőt, áramsűrűséget, feszültségesést és az ablakkitöltést.
+   Mentés: adatlapként (kategória: Transzformátorok).
+   Hol módosítsd: trCalcCore() a számítás, trafoHtml() az űrlap. */
+/* ---------- TRAFÓ MODUL (blokk-alapú) ----------
+   Blokkok: primer és szekunder tekercsek. Minden blokknak van menetszáma,
+   huzala, és tetszőleges számú csapolása (pl. xy1, xy2) saját menetszámmal. */
+const pf=v=>parseFloat(String(v??'').replace(',','.'))||0; // tizedesvessző és pont is jó
+const TRM=[['E','E-I lemez'],['U','U-I lemez'],['C','Cséve / tekercstest'],['T','Toroid (gyűrű)']];
+const TRK=[['1','1 oszlop'],['2','2 oszlop'],['3','3 oszlop (pl. hegesztő)']];
+S.tr={n:'',g:'',ty:'',P:'',U1:'230',I1:'',f:'50',B:'1,2',J:'2,5',e:'90',kc:'5',kk:'0,92',ct:'E',ko:'1',cs:'1',a:'',b:'',fe:'',cl:'',cw:'',ch:'',vl:'',vw:'',vh:'',wa:'',wk:'',note:'',extra:[],imgs:[],
+  bl:[{n:'Primer',N:'',d:'',m:'Cu',R:'',taps:[]},{n:'Szekunder 1',N:'',d:'',m:'Cu',R:'',U:'',I:'',taps:[]}]};
+const trI=(k,ph)=>`<input class="fc" inputmode="decimal" placeholder="${ph}" value="${esc(S.tr[k])}" oninput="A.trIn('${k}',this.value)">`;
+const trS=(k,o)=>`<select class="fc" onchange="A.trIn('${k}',this.value)">${o.map(([v,n])=>`<option value="${v}" ${S.tr[k]===v?'selected':''}>${n}</option>`).join('')}</select>`;
+const trBI=(bi,k,ph)=>`<input class="fc" inputmode="decimal" placeholder="${ph}" value="${esc(S.tr.bl[bi][k]??'')}" oninput="A.trB(${bi},'${k}',this.value)">`;
+const trBS=(bi,k)=>`<select class="fc" onchange="A.trB(${bi},'${k}',this.value)">${MS.map(([v,n])=>`<option value="${v}" ${S.tr.bl[bi][k]===v?'selected':''}>${n}</option>`).join('')}</select>`;
+const trTI=(bi,ti,k,ph)=>`<input class="fc" inputmode="decimal" placeholder="${ph}" value="${esc(S.tr.bl[bi].taps[ti][k]??'')}" oninput="A.trT(${bi},${ti},'${k}',this.value)">`;
+A.trIn=(k,v)=>{S.tr[k]=v;trRes()};
+A.trB=(bi,k,v)=>{S.tr.bl[bi][k]=v;trRes()};
+A.trT=(bi,ti,k,v)=>{S.tr.bl[bi].taps[ti][k]=v;trRes()};
+A.trTapAdd=bi=>{const b=S.tr.bl[bi];b.taps.push({n:'xy'+(b.taps.length+1),N:''});main()};
+A.trTapDel=(bi,ti)=>{S.tr.bl[bi].taps.splice(ti,1);main()};
+A.trBlAdd=()=>{S.tr.bl.push({n:'Szekunder '+S.tr.bl.length,N:'',d:'',m:'Cu',R:'',U:'',I:'',taps:[]});main()};
+A.trBlDel=bi=>{S.tr.bl.splice(bi,1);main()};
+
+// Egy tekercsblokk (primer vagy szekunder), a vázlat szerint: menetszám, keresztmetszet, csapolások
+function trBlockH(b,bi){
+  const pri=bi===0;
+  const title=pri?'3. Primer tekercs':`${bi+3}. ${esc(b.n)}`;
+  return `<div class="sub-box" style="margin:10px 0">
+    <div class="row sp"><b>${title}</b>${pri?'':`<div class="row"><input class="fc" style="width:auto;padding:4px 8px" value="${esc(b.n)}" oninput="A.trB(${bi},'n',this.value)"><button class="btn d btn-sm-unscaled" onclick="A.trBlDel(${bi})">✕ blokk törlése</button></div>`}</div>
+    <div class="row">${fld('Menet szám (db)',trBI(bi,'N','üres = számolt'))}${fld('Keresztmetszet / ⌀ (mm)',trBI(bi,'d','üres = számolt'))}${fld('Huzal anyaga',trBS(bi,'m'))}${fld('Mért ellenállás R (Ω)',trBI(bi,'R','opc.'))}</div>
+    ${pri?'':`<div class="row">${fld('Feszültség U (V)',trBI(bi,'U','pl. 24'))}${fld('Áram I (A)',trBI(bi,'I','pl. 5'))}</div>`}
+    <label>Csapolások</label>
+    <div class="row" style="align-items:flex-start">${b.taps.map((t,ti)=>`<div style="width:130px"><input class="fc" style="margin-bottom:4px;font-weight:700" placeholder="pl. 1" value="${esc(t.n)}" oninput="A.trT(${bi},${ti},'n',this.value)"><input class="fc" inputmode="decimal" placeholder="hány menet" value="${esc(String(t.N??''))}" oninput="A.trT(${bi},${ti},'N',this.value)"><button class="btn d btn-sm-unscaled" style="margin-top:4px;width:100%" onclick="A.trTapDel(${bi},${ti})">✕ törlés</button></div>`).join('')}<button class="btn" style="height:40px" onclick="A.trTapAdd(${bi})">+ csapolás hozzáadása</button></div>
+  </div>`;
+}
+A.trXAdd=()=>{S.tr.extra=S.tr.extra||[];S.tr.extra.push({k:'',v:''});main()};
+A.trXIns=i=>{S.tr.extra.splice(i+1,0,{k:'',v:''});main()};
+A.trXDel=i=>{S.tr.extra.splice(i,1);main()};
+A.trImg=async e=>{const fs=[...e.target.files];e.target.value='';S.tr.imgs=S.tr.imgs||[];toast('Képek feldolgozása…');for(const f of fs)S.tr.imgs.push(await compress(f));main()};
+A.trImgDel=i=>{S.tr.imgs.splice(i,1);main()};
+function trafoHtml(){
+  const t=S.tr;
+  const extraH=(t.extra||[]).map((x,i)=>`<div class="fr"><input class="fc" placeholder="Megnevezés" value="${esc(x.k)}" oninput="S.tr.extra[${i}].k=this.value;trRes()"><input class="fc" placeholder="Érték" value="${esc(x.v)}" oninput="S.tr.extra[${i}].v=this.value;trRes()"><button class="btn" title="Új sor ide" onclick="A.trXIns(${i})">＋</button><button class="btn d" onclick="A.trXDel(${i})">✕</button></div>`).join('');
+  const imgsH=(t.imgs||[]).map((s,i)=>`<div style="position:relative"><img src="${s}" style="width:100%;border-radius:10px;border:1.5px solid var(--b2)"><button class="btn d btn-sm-unscaled" style="position:absolute;top:4px;right:4px" onclick="A.trImgDel(${i})">✕</button></div>`).join('');
+  return `<h2>1. Alapadatok</h2>
+<div class="row">${fld('Megnevezés',trI('n','pl. Hegesztő trafó 250 A'))}${fld('Gyártó',trI('g','pl. Bosch'))}${fld('Típusszám',trI('ty','pl. ABC-123'))}</div>
+<div class="row">${fld('Teljesítmény P (VA)',trI('P','üres = szekunderből'))}${fld('Primer feszültség U1 (V)',trI('U1','230'))}${fld('Primer áram I1 (A)',trI('I1','üres = P/U1'))}</div>
+<div class="row">${fld('Frekvencia f (Hz)',trI('f','50'))}${fld('Indukció B (T)',trI('B','1,2'))}${fld('Áramsűrűség J (A/mm²)',trI('J','2,5'))}</div>
+<div class="row">${fld('Hatásfok η (%)',trI('e','90'))}${fld('Terhelési tartalék (%)',trI('kc','5'))}${fld('Kitöltési tényező k',trI('kk','0,92'))}</div>
+<h2 style="margin-top:12px">2. Vasmag és cséve</h2>
+<div class="row">${fld('Lemez / vasmag típus',trS('ct',TRM))}${fld('Oszlopok száma',trS('ko',TRK))}${fld('Csévetestek',trS('cs',[['1','1 (egy oldal)'],['2','2 (jobb és bal)']]))}</div>
+<div class="row">${fld('Belső vasmag – hosszúság (mm)',trI('vl',''))}${fld('szélesség (mm)',trI('vw',''))}${fld('magasság (mm)',trI('vh',''))}</div>
+<div class="row">${fld('Cséve belső szélesség (mm)',trI('cw',''))}${fld('Cséve hossz (mm)',trI('cl',''))}${fld('Cséve magasság (mm)',trI('ch',''))}</div>
+<div class="row">${fld('Ablak belső mérete (mm²)',trI('wa',''))}${fld('Ablak külső mérete (mm²)',trI('wk',''))}</div>
+${extraH}<button class="btn" onclick="A.trXAdd()">+ sor hozzáadása</button>
+<h2 style="margin-top:12px">3. Tekercsek</h2>
+${t.bl.map((b,bi)=>trBlockH(b,bi)).join('')}
+<button class="btn" onclick="A.trBlAdd()">+ blokk hozzáadása</button>
+<h2 style="margin-top:12px">Megjegyzés</h2>
+<textarea class="fc" rows="3" oninput="A.trIn('note',this.value)">${esc(t.note)}</textarea>
+<h2 style="margin-top:12px">Képek</h2>
+<div class="row"><label class="btn" style="margin:0">📷 Kép hozzáadása<input type="file" accept="image/*" multiple hidden onchange="A.trImg(event)"></label></div>
+<div class="gal">${imgsH}</div>
+<div class="row" style="margin-top:12px"><button class="btn p" onclick="A.trSave()">💾 Mentés trafó adatlapként</button><button class="btn" onclick="A.trNet()">🔎 Internetes keresés</button></div>
+<div id="trr" class="res" style="margin-top:12px"></div>
+<small>Tájékoztató számítás. A menetszám a B és a vasmag pontosságától függ, a végső döntés mindig mérés (próbamenet).</small>`;
+}
+
+/* A számítás magja. Blokkonként és csapolásonként ad sorokat. */
+function trCalcCore(){
+  const t=S.tr,eff=(pf(t.e)||90)/100,kc=1+(pf(t.kc)||0)/100,kk=pf(t.kk)||.92;
+  const f=pf(t.f),B=pf(t.B),J0=pf(t.J),U1=pf(t.U1);
+  const bl=t.bl.map((b,bi)=>({n:b.n||('Tekercs '+(bi+1)),U:bi===0?U1:pf(b.U),I:bi===0?0:pf(b.I),N:pf(b.N),m:b.m||'Cu',d:pf(b.d),R:pf(b.R),taps:(b.taps||[]).map(x=>({n:x.n||'csapolás',N:pf(x.N)}))}));
+  const pri=bl[0];
+  const P2=bl.slice(1).reduce((s,r)=>s+(r.U*r.I||0),0);
+  const Pout=pf(t.P)||P2, Pin=Pout/eff;
+  const I1=pf(t.I1)||(U1>0?Pin/U1:0);
+  let A=pf(t.fe),cn='';
+  if(!(A>0)&&pf(t.a)>0&&pf(t.b)>0){A=pf(t.a)*pf(t.b)*kk/100;cn='(a×b×k)'}
+  const Amin=Pout>0?1.15*Math.sqrt(Pout):0;
+  const NV=pri.N>0&&pri.U>0?pri.N/pri.U:(f>0&&B>0&&A>0?2252/(f*B*A):0);
+  const lines=[];const L=(k,v)=>lines.push({key:k,value:v});
+  L('Kimenő teljesítmény',Pout>0?f2(Pout,0)+' VA':'–');
+  L('Bemenő teljesítmény (η='+f2(eff*100,0)+' %)',Pin>0?f2(Pin,0)+' VA':'–');
+  L('Primer áram I1',I1>0?f2(I1,3)+' A':'–');
+  L('Vasmag A_fe',A>0?f2(A,2)+' cm² '+cn:'hiányzó adat (A_fe vagy a és b)');
+  L('Javasolt min. A_fe (1,15·√P)',Amin>0?f2(Amin,2)+' cm²':'–');
+  L('Menet / volt',NV>0?f2(NV,3)+(pri.N>0?' (a primer menetszámából)':' (2252/(f·B·A_fe))'):'hiányzó adat: f, B vagy A_fe, vagy a primer menetszám');
+  let win=0;
+  const rowsArr=[];
+  const mk=(name,N,U,Ir,m,d,R)=>{
+    const Jm=m==='Al'?J0/1.64:J0;
+    const dI=Ir>0&&Jm>0?2*Math.sqrt(Ir/(Jm*Math.PI)):0;
+    const dU=d>0?d:(dI>0?nearest(dI):0);
+    const Ja=Ir>0&&dU>0?Ir/(Math.PI*(dU/2)**2):0;
+    const dv=Ir>0&&R>0?Ir*R:0;
+    if(N>0&&dU>0)win+=N*Math.PI*(dU/2)**2;
+    rowsArr.push({n:name,N,U,I:Ir,P:U*Ir,m,dI,dU,Ja,dv});
+  };
+  bl.forEach((r,bi)=>{
+    const isP=bi===0;
+    const N=r.N>0?r.N:(NV>0&&r.U>0?Math.round(r.U*NV*(isP?1:kc)):0);
+    mk(r.n,N,r.U,isP?I1:r.I,r.m,r.d,r.R);
+    r.taps.forEach(tp=>{mk(r.n+' – '+tp.n,tp.N,NV>0&&tp.N>0?tp.N/NV:0,0,r.m,0,0)});
+  });
+  const fill=pf(t.wa)>0&&win>0?win/pf(t.wa)*100:0;
+  const sim=Pout>0?S.machines.filter(m=>m.tr&&Math.abs(pf(m.tr.P)-Pout)<=Pout*.2&&String(m.tr.U1)===String(t.U1)):[];
+  const simH=sim.length?`<div style="margin-top:8px"><b>Hasonló, már mentett trafó:</b> ${sim.map(m=>`<span class="tag" onclick="A.open('machines','${m.id}')">${esc(m.name)}</span>`).join(' ')}</div>`:'';
+  const hd='<tr><td><b>Tekercs</b></td><td><b>Menet</b></td><td><b>U (V)</b></td><td><b>I (A)</b></td><td><b>P (VA)</b></td><td><b>Anyag</b></td><td><b>⌀ számolt → használt</b></td><td><b>J (A/mm²)</b></td><td><b>ΔU (V)</b></td></tr>';
+  const body=rowsArr.map(x=>`<tr><td>${esc(x.n)}</td><td>${x.N||'–'}</td><td>${f2(x.U,1)}</td><td>${x.I>0?f2(x.I,3):'–'}</td><td>${x.P>0?f2(x.P,0):'–'}</td><td>${x.m==='Al'?'Alu':'Réz'}</td><td>${x.dI>0?f2(x.dI,2)+' → '+f2(x.dU,2)+' mm':'–'}</td><td>${x.Ja>0?f2(x.Ja,2):'–'}</td><td>${x.dv>0?f2(x.dv,2):'–'}</td></tr>`).join('');
+  return {ok:U1>0&&(Pout>0||I1>0),lines,rowsArr,fill,simH,
+    html:`<table>${lines.map(l=>`<tr><td>${esc(l.key)}</td><td><b>${esc(l.value)}</b></td></tr>`).join('')}</table>
+      <h2 style="margin-top:10px">Tekercsek és csapolások</h2><table>${hd}${body}</table>
+      ${fill>0?`<div style="margin-top:6px">Ablakkitöltés: <b>${f2(fill,1)} %</b> ${fill>35?'⚠ a 35 % feletti':'(rendben, ≤ 35 %)'}</div>`:''}${simH}`};
+}
+function trRes(){
+  const o=$('#trr');if(!o)return;
+  const c=trCalcCore();
+  o.innerHTML=c.ok?c.html:'Add meg legalább a primer feszültséget (U1) és a teljesítményt vagy a szekunder adatokat.';
+}
+function trCalc(){trRes()}  // az A.calc hívja a trafó fülön
+
+A.trNet=()=>{
+  if(!S.tr.g&&!S.tr.ty)return toast('Adj meg gyártót vagy típusszámot!','err');
+  const q=[S.tr.g,S.tr.ty,'transzformátor adatlap'].filter(Boolean).join(' ');
+  window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');
+};
+A.trSave=async()=>{
+  if(!canEdit())return;
+  const c=trCalcCore();
+  if(!c.ok)return toast('Előbb add meg a primer feszültséget és a teljesítményt!','err');
+  const t=JSON.parse(JSON.stringify(S.tr));
+  const id='m'+Date.now();
+  const name=(t.n||[t.g,t.ty].filter(Boolean).join(' ')||'Trafó').trim();
+  const fields=c.lines.concat((t.extra||[]).filter(x=>x.k).map(x=>({key:x.k,value:x.v})),c.rowsArr.map(x=>({key:x.n,value:`${x.N||'–'} menet • ${f2(x.U,1)} V • ${f2(x.I,3)} A • ${x.m==='Al'?'alu':'réz'}`})));
+  const o={id,cat:'tr',sub:'0',name,tags:[t.g,t.ty,'trafo'].filter(Boolean),images:t.imgs||[],note:t.note||'',fields,tr:t,by:S.p.name,uid:S.u.uid,updatedAt:Date.now()};
+  try{await setDoc(doc(db,'machines',id),o);toast('Trafó mentve az adatlapok közé!','success')}
+  catch(e){toast(errMsg(e),'err')}
+};
+
+function bearCalc(){
+  const q=($('#c1')?.value||'').trim(),a=BEAR.filter(b=>q&&String(b[0]).includes(q));
+  $('#r1').innerHTML=a.map(b=>`<b>${b[0]}</b>: d=${b[1]} × D=${b[2]} × B=${b[3]} mm`).join('<br>')||'Nincs találat.';
+  const d=num('c2'),D=num('c3'),B=num('c4'),has=!isNaN(d)||!isNaN(D)||!isNaN(B);
+  const r=BEAR.filter(b=>(isNaN(d)||b[1]==d)&&(isNaN(D)||b[2]==D)&&(isNaN(B)||b[3]==B));
+  $('#r2').innerHTML=!has?'Adj meg legalább egy méretet.':r.map(b=>`<b>${b[0]}</b> (${b[1]}×${b[2]}×${b[3]})`).join('<br>')||'Nincs egyezés.';
+}
+const num=N_;
+A.calc=()=>{if(S.bk==='bear')bearCalc();else if(S.bk==='wire')wireCalc();else if(S.bk==='trafo')trCalc()};
+
+/* ---- HIBAJELENTÉS ----
+   Mit csinál: tagok beküldhetnek hibát/javaslatot, Admin státuszt és választ állít. */
+/* ---------- HIBAJELENTÉS ---------- */
+function bugsHtml(){
+  const list=S.bugs.filter(b=>S.bf==='all'||b.status===S.bf).sort((a,b)=>b.ts-a.ts),ad=isAdmin();
+  return `<div class="two"><div class="panel"><h2>🐛 Új hibajelentés</h2><form onsubmit="A.bug(event)"><label>Cím</label><input id="bt" class="fc" required><label>Típus</label><select id="bty" class="fc"><option>Hiba</option><option>Javaslat</option><option>Kérés</option><option>Kérdés</option></select><label>Kategória</label><select id="bc" class="fc"><option>Működési hiba</option><option>Könyv kalkulátor</option><option>Adatlap / Képek</option><option>Megjelenítés</option><option>Egyéb</option></select><label>Leírás</label><textarea id="bd" class="fc" rows="5" required></textarea><button class="btn p" style="width:100%;justify-content:center;margin-top:12px">📨 Elküldés</button></form></div>
+  <div class="panel"><div class="row sp"><h2>${ad?'Összes hibajelentés':'Saját hibajelentéseim'} (${list.length})</h2>${ad?`<select class="fc" style="width:auto;padding:5px" onchange="S.bf=this.value;main()"><option value="all">Összes</option>${ST.map(s=>`<option ${S.bf===s?'selected':''}>${s}</option>`).join('')}</select>`:''}</div>
+  ${list.map(b=>`<div class="item" style="cursor:default;display:block"><div class="row sp"><b>${esc(b.title)}</b>${b.type?`<span class="pill">${esc(b.type)}</span>`:''}<span class="pill">${esc(b.status)}</span></div><small>${esc(b.name)} • ${new Date(b.ts).toLocaleString('hu-HU')} • ${esc(b.cat)}</small><div style="white-space:pre-wrap;margin:6px 0">${esc(b.desc)}</div>${b.reply&&!ad?`<div class="res">💬 ${esc(b.reply)}</div>`:''}
+  ${ad?`<div class="row"><select id="bs${b.id}" class="fc" style="width:auto;padding:5px">${ST.map(s=>`<option ${b.status===s?'selected':''}>${s}</option>`).join('')}</select><input id="br${b.id}" class="fc" style="flex:1" placeholder="Válasz / jegyzet" value="${esc(b.reply||'')}"><button class="btn p" onclick="A.bugUp('${b.id}')">Mentés</button><button class="btn d" onclick="A.bugDel('${b.id}')">🗑</button></div>`:''}</div>`).join('')||'<small>Nincs megjeleníthető hibajelentés.</small>'}</div></div>`;
+}
+A.bug=async e=>{e.preventDefault();const id='b'+Date.now();try{await setDoc(doc(db,'bugs',id),{uid:S.u.uid,name:S.p.name,title:$('#bt').value.trim(),cat:$('#bc').value,type:$('#bty').value,desc:$('#bd').value.trim(),status:'Nyitott',reply:'',ts:Date.now()});toast('Hibajelentés elküldve!');addLog('Új bejelentés ('+$('#bty').value+'): '+$('#bt').value.trim());e.target.reset()}catch(x){toast(errMsg(x),'err')}};
+A.bugUp=id=>updateDoc(doc(db,'bugs',id),{status:$('#bs'+id).value,reply:$('#br'+id).value.trim()}).then(()=>toast('Mentve')).catch(e=>toast(errMsg(e),'err'));
+A.bugDel=id=>confirm('Törlöd?')&&deleteDoc(doc(db,'bugs',id)).catch(e=>toast(errMsg(e),'err'));
+
+/* ---- FEJLÉC ----
+   Mit csinál: lefelé görgetéskor eltűnik, felfelé visszajön. */
+/* ---------- FEJLÉC: lefelé görgetéskor eltűnik, felfelé visszajön ---------- */
+let ly=0;addEventListener('scroll',()=>{const h=$('#hdr');if(!h)return;const y=scrollY,f=document.activeElement?.closest('#hdr');h.style.transform=(y>ly&&y>60&&!f)?'translateY(-100%)':'none';ly=y},{passive:true});
+
+/* ---- TELEPÍTÉS ÉS KÁRTYASZERKESZTÉS ----
+   Mit csinál: telepítés gomb (PWA), Admin kártyaszerkesztő, kártyák mentése, adatmentés.
+   Telepítés után a fájl offline is működik (sw.js). */
+/* ---------- TELEPÍTÉS, MODÁL, KÁRTYASZERKESZTÉS, MENTÉS ---------- */
+function instBtn(){const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;return (sa?'':'<button class="btn p" onclick="A.install()">📲 Telepítés</button>')+(S.apkOk?'<button class="btn" onclick="A.apk()">📦 APK</button>':'')}
+const modal=h=>{$('#md').innerHTML=`<div class="ov" onclick="if(event.target===this)A.mx()"><div class="panel" style="max-width:420px;width:100%;max-height:90vh;overflow:auto;margin:0">${h}</div></div>`};
+A.mx=()=>{$('#md').innerHTML=''};
+A.install=()=>{if(window.DP){window.DP.prompt();window.DP.userChoice.finally(()=>{window.DP=null});return}modal('<h2>📲 Telepítés</h2><p style="margin-bottom:8px"><b>Android (Chrome):</b> ⋮ menü → <b>Alkalmazás telepítése</b> vagy <b>Hozzáadás a kezdőképernyőhöz</b>.</p><p style="margin-bottom:8px"><b>Számítógép (Chrome / Brave):</b> a címsor jobb végén a telepítés ikon, vagy ⋮ → <b>Alkalmazás telepítése</b>.</p><p style="margin-bottom:12px"><b>iPhone (Safari):</b> Megosztás ⬆ → <b>Főképernyőhöz adás</b>.</p><button class="btn p" onclick="A.mx()">Rendben</button>')};
+A.cetog=()=>{S.cedit=!S.cedit;$('#ceb').textContent='🎨 Kártyák: '+(S.cedit?'BE':'KI');$('#ceb').classList.toggle('p',S.cedit);main()};
+const saveCats=l=>setDoc(doc(db,'meta','cats'),{list:l}).then(()=>addLog('Kártyák módosítva')).catch(e=>toast(errMsg(e),'err'));
+const cl=()=>JSON.parse(JSON.stringify(cats()));
+A.cMv=(cid,sid,i,d)=>{if(!isAdmin())return;const l=cl(),a=sid?l.find(c=>c.id===cid).s:l,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];S.cats=l;main();saveCats(l)};
+A.cDel=(cid,sid)=>{if(!isAdmin())return;if(S.machines.some(m=>m.cat===cid&&(!sid||m.sub==sid)))return toast('Előbb töröld az adatlapokat ebből a kártyából!','err');if(!confirm('Törlöd a kártyát?'))return;let l=cl();if(sid){const c=l.find(x=>x.id===cid);c.s=c.s.filter(x=>x.id!==sid)}else l=l.filter(c=>c.id!==cid);S.cats=l;main();saveCats(l)};
+A.cEd=(cid,sid)=>{if(!isAdmin())return;const c=cl().find(x=>x.id===cid),t=sid==='new'?{}:sid?c.s.find(x=>x.id===sid):(c||{});A.t=t.img||'';A.ti2=t.iimg||'';
+  modal(`<h2>Kártya szerkesztése</h2><label>Megnevezés</label><input id="cn" class="fc" value="${esc(t.n||'')}"><label>Ikon (emoji)</label><input id="ci" class="fc" value="${esc(t.i||'')}" placeholder="⚡"><label>Szín</label><input id="cc" type="color" class="fc" style="height:42px;padding:3px" value="${t.col||'#ffffff'}"><label>Saját ikon kép (nem kötelező, az emoji helyett)</label><div class="row"><input type="file" accept="image/*" onchange="A.cIcon(event)"><button class="btn" onclick="A.ti2='';toast('Ikonkép törölve')">Ikon törlése</button></div><label>Kép (nem kötelező)</label><div class="row"><input type="file" accept="image/*" onchange="A.cImg(event)"><button class="btn" onclick="A.t='';toast('Kép törölve')">Kép törlése</button></div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" onclick="A.mx()">Mégse</button><button class="btn g" onclick="A.cSave('${cid}',${sid?`'${sid}'`:'null'})">Mentés</button></div>`)};
+A.cImg=async e=>{const f=e.target.files[0];if(f){A.t=await compress(f,500,.6);toast('Kép kiválasztva')}};
+A.cSave=(cid,sid)=>{const n=$('#cn').value.trim();if(!n)return toast('A név kötelező!','err');const l=cl(),v={n,i:$('#ci').value.trim(),col:$('#cc').value,img:A.t||'',iimg:A.ti2||''};
+  if(!cid)l.push({id:'c'+Date.now(),s:[{id:'s'+Date.now(),n:'Általános'}],...v});
+  else{const c=l.find(x=>x.id===cid);if(sid==='new')c.s.push({id:'s'+Date.now(),...v});else if(sid)Object.assign(c.s.find(x=>x.id===sid),v);else Object.assign(c,v)}
+  S.cats=l;A.mx();main();saveCats(l)};
+A.backup=()=>{const o={v:1,at:new Date().toISOString(),machines:S.machines,templates:S.templates,cats:cats(),bugs:S.bugs,users:S.users},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='raza_mentes_'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Mentés letöltve')};
+A.restore=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!confirm('Visszatöltöd? Az azonos azonosítójú adatlapokat felülírja.'))return;try{const o=JSON.parse(await f.text());for(const m of o.machines||[])await setDoc(doc(db,'machines',m.id),m);for(const t of o.templates||[])await setDoc(doc(db,'templates',t.id),t);if(o.cats?.length)await saveCats(o.cats);toast('Visszatöltve: '+(o.machines?.length||0)+' adatlap');addLog('Adatmentés visszatöltve ('+(o.machines?.length||0)+' adatlap)')}catch(x){toast(errMsg(x),'err')}};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+/* ---- CSEVEGÉS ----
+   Mit csinál: csoportos és privát chat, képküldés, törlés, havi lapozás.
+   Az üzenetek a 'chat' gyűjteményben vannak, a szoba azonosítója a room mező. */
+/* ---------- CHAT ---------- */
+function chatHtml(){
+  if(!canEdit())return '<div class="panel">A csevegés Tag és Admin rangtól érhető el.</div>';
+  return `<div class="chat"><div class="panel" style="margin:0"><div class="row sp"><h2 id="ctt"></h2><div class="row"><button class="btn" onclick="A.notifAsk()">🔔 Értesítés</button></div></div><div id="cmb" class="cm"></div><div id="emp" class="emp"></div><div class="row" style="margin-top:8px;flex-wrap:nowrap"><button class="btn" onclick="A.emo()">😀</button><label class="btn" style="margin:0">📷<input type="file" accept="image/*" hidden onchange="A.csend(null,event)"></label><input id="chin" class="fc" placeholder="Üzenet…" onkeydown="if(event.key==='Enter')A.csend()"><button class="btn p" onclick="A.csend()">Küldés</button></div></div><div class="panel" style="margin:0"><h2>Személyek</h2><div id="cus"></div></div></div>`;
+}
+const roomKey=()=>(S.room==='all'?'all':[S.u.uid,S.room].sort().join('_'));
+function chatUsers(){const e=$('#cus');if(!e)return;const me=S.u.uid;
+  e.innerHTML=`<div class="pu ${S.room==='all'?'on':''}" onclick="A.croom('all')">👥 <b>Csoport</b></div>`+S.dir.filter(u=>u.uid!==me).sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(u=>`<div class="pu ${S.room===u.uid?'on':''}" onclick="A.croom('${u.uid}')">${online(u)?'<span style="color:#16a34a;font-size:1.1rem">●</span>':'<span style="color:#9ca3af">○</span>'} ${esc(u.name)}</div>`).join('')}
+function chatDraw(){const b=$('#cmb');if(!b)return;
+  const pn=S.dir.find(u=>u.uid===S.room);$('#ctt').textContent=S.room==='all'?'💬 Csoportos chat':'💬 '+(pn?.name||'Privát');
+  b.innerHTML=[...(S.cmsg||[])].sort((a,c)=>a.ts-c.ts).map(m=>{const me=m.uid===S.u.uid;return `<div class="msg ${me?'me':''}"><small>${esc(m.name)} • ${new Date(m.ts).toLocaleString('hu-HU',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</small>${m.img?`<img src="${m.img}" onclick="A.cimg('${m.id}')">`:''}${m.text?`<div style="white-space:pre-wrap">${esc(m.text)}</div>`:''}${me||isAdmin()?`<button class="mb x" onclick="A.cdel('${m.id}')">🗑</button>`:''}</div>`}).join('')||'<small>Még nincs üzenet.</small>';
+  b.scrollTop=b.scrollHeight}
+function chatSub(){
+  chatUsers();const key=roomKey();if(S.ckey===key){chatDraw();return}
+  if(S.cunsub)S.cunsub();S.ckey=key;S.cmsg=[];chatDraw();
+  const q=S.room==='all'?query(collection(db,'chat'),where('g','==',true),where('room','==',key)):query(collection(db,'chat'),where('room','==',key),where('members','array-contains',S.u.uid));
+  S.cunsub=onSnapshot(q,s=>{S.cmsg=s.docs.map(d=>({...d.data(),id:d.id})).filter(m=>m.ts>=Date.now()-CHAT_DAYS*DAY);chatDraw()},e=>toast(errMsg(e),'err'))}
+A.croom=r=>{S.room=r;main()};
+A.cmo=d=>{const[y,m]=S.cmo.split('-').map(Number),t=new Date(y,m-1+d,1);S.cmo=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');main()};
+A.cimg=id=>{const m=S.cmsg.find(x=>x.id===id);if(m?.img){lbS={i:0,z:false};lbDraw([m.img])}};
+A.cdel=id=>{if(confirm('Törlöd az üzenetet?'))deleteDoc(doc(db,'chat',id)).catch(e=>toast(errMsg(e),'err'))};
+A.csend=async(_,e)=>{if(!canEdit())return;const inp=$('#chin'),f=e?.target?.files?.[0];let img='';if(e)e.target.value='';if(f)img=await compress(f,800,.55);
+  const text=(inp.value||'').trim();if(!text&&!img)return;inp.value='';const g=S.room==='all';
+  try{await setDoc(doc(collection(db,'chat')),{room:roomKey(),g,members:g?[]:[S.u.uid,S.room],uid:S.u.uid,name:S.p.name,text,img,ts:Date.now()})}catch(x){toast(errMsg(x),'err')}};
+
+/* ---- EMOJI ÉS ÉRTESÍTÉS ----
+   Mit csinál: emoji-választó a csevegéshez, és böngészőértesítés új privát üzenetre. */
+/* ---------- EMOJI-VÁLASZTÓ (csevegés) ----------
+   Több Unicode-tartomány (arcok, állatok, ételek, tárgyak, szimbólumok, zászlók nélkül). */
+const EMO=(()=>{const r=[[0x1F300,0x1F5FF],[0x1F600,0x1F64F],[0x1F680,0x1F6FF],[0x1F900,0x1F9FF],[0x1FA70,0x1FAFF],[0x2600,0x26FF],[0x2700,0x27BF],[0x2B00,0x2BFF]];const o=[];r.forEach(([a,b])=>{for(let c=a;c<=b;c++)o.push(String.fromCodePoint(c))});return o})();
+A.emo=()=>{const p=$('#emp');if(!p)return;const open=p.style.display==='grid';p.style.display=open?'none':'grid';if(!open&&!p.dataset.ok){p.dataset.ok=1;p.innerHTML=EMO.map(e=>`<span class="ec" onclick="A.ein('${e}')">${e}</span>`).join('')}};
+A.ein=e=>{const i=$('#chin');if(i){i.value+=e;i.focus()}};
+
+/* ---------- PRIVÁT ÜZENET ÉRTESÍTÉS ----------
+   Új privát üzenetnél: figyelmeztető sáv + böngészőértesítés; kattintásra a chat nyílik meg. */
+function notifyPM(m){
+  toast('💬 Új üzenet: '+m.name,'');
+  if('Notification' in window&&Notification.permission==='granted'){
+    try{const n=new Notification('RAza Tech – '+m.name,{body:(m.text||'📷 Kép').slice(0,120),tag:'pm-'+m.uid});
+      n.onclick=()=>{window.focus();S.room=m.uid;A.go('chat');n.close()}}catch(e){}
+  }
+}
+A.notifAsk=()=>{if(!('Notification' in window))return toast('Ez a böngésző nem támogatja az értesítést','err');Notification.requestPermission().then(r=>toast(r==='granted'?'Értesítések bekapcsolva':'Értesítés nincs engedélyezve','success'))};
+
+/* ---- ADATLAP SEGÉDEK ----
+   Mit csinál: automatikus tagek a számokból/mértékegységekből, blokkcím, szakaszok megjelenítése. */
+/* ---------- ADATLAP: AUTOMATIKUS TAGEK ----------
+   A név és a műszaki adatok számaiból/mértékegységeiből (pl. 12V, 90A, 6204, 230V) tagek lesznek. */
+const TSTOP=new Set(['és','az','egy','nincs','mm','kw','db','van','vagy','the']);
+function autoTags(m){
+  const texts=[m.name,...(m.fields||[]).flatMap(f=>[f.key,f.value]),...(m.sections||[]).flatMap(s=>(s.f||[]).flatMap(f=>[f.key,f.value]))].filter(Boolean);
+  const out=new Set();
+  texts.forEach(tx=>String(tx).split(/[\s,;\/()|]+/).forEach(w=>{
+    const x=w.toLowerCase().replace(/[.:]+$/,'');
+    if(!x||TSTOP.has(x))return;
+    if(/^\d+([.,]\d+)?[a-zµ]{1,4}$/.test(x)){out.add(x.replace(',','.'));return}      // mértékegységes érték: 12v, 90a, 230v, 1.5kw
+    if(/^6\d{3}(-2rs|-2z)?$/.test(x)){out.add(x);return}                                 // csapágyszám: 6204, 6303-2RS
+    if(/^[a-záéíóöőúüű][a-záéíóöőúüű-]{2,}$/.test(x))out.add(x);                          // szó (legalább 3 betű): bosch, generátor
+  }));
+  return [...out].slice(0,30);
+}
+const tblH=m=>`<h3 style="margin:10px 0 4px">${esc(m.ftitle||'Műszaki adatok')}</h3><table>${(m.fields||[]).map(f=>`<tr><td>${esc(f.key)}</td><td>${esc(f.value)}</td></tr>`).join('')}</table>${(m.sections||[]).map(s=>`<h3 style="margin:10px 0 4px">${esc(s.t)}</h3><table>${(s.f||[]).map(f=>`<tr><td>${esc(f.key)}</td><td>${esc(f.value)}</td></tr>`).join('')}</table>`).join('')}`;
+A.sAdd=()=>{S.draft.sections=S.draft.sections||[];S.draft.sections.push({t:'Új szakasz',f:[{key:'',value:''}]});main()};
+A.sDel=i=>{S.draft.sections.splice(i,1);main()};
+A.sRow=i=>{S.draft.sections[i].f.push({key:'',value:''});main()};
+A.sRm=(i,j)=>{S.draft.sections[i].f.splice(j,1);main()};
+
+/* ---- QR KÓD ----
+   Mit csinál: adatlapnként egyedi azonosító (code), QR-kód generálás (cdnjs-ről betöltött könyvtár). */
+/* ---------- QR KÓD (adatlapokhoz) ----------
+   Minden adatlapnak egyedi azonosítója (code) van, pl. RZ-K3F9X2AB.
+   A QR-kód tartalma: RAZA:<azonosító>. A QR-olvasó ezt keresi meg. */
+const newCode=()=>'RZ-'+Date.now().toString(36).toUpperCase().slice(-6)+Math.random().toString(36).slice(2,4).toUpperCase();
+let qrLib=null;
+// A QR-generátor könyvtárat csak akkor töltjük be, amikor szükség van rá
+function loadQR(){
+  if(window.QRCode)return Promise.resolve();
+  if(qrLib)return qrLib;
+  qrLib=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=res;s.onerror=()=>{qrLib=null;rej(new Error('QR-könyvtár nem tölthető be (net?)'))};document.head.append(s)});
+  return qrLib;
+}
+// A megnyitott adatlap QR kódját rajzolja a .qrb elemekbe
+function qrDraw(){
+  const m=cur();if(!m)return;
+  if(!m.code){if(!canEdit())return;m.code=newCode();updateDoc(doc(db,S.col,m.id),{code:m.code}).catch(()=>{})}
+  document.querySelectorAll('.qrb').forEach(el=>{
+    el.innerHTML='<small>QR betöltése…</small>';
+    loadQR().then(()=>{el.innerHTML='';new QRCode(el,{text:'RAZA:'+m.code,width:110,height:110,correctLevel:QRCode.CorrectLevel.M});el.insertAdjacentHTML('beforeend',`<div class="qrc">${esc(m.code)}</div>`)})
+      .catch(e=>{el.innerHTML='<small>'+esc(e.message)+'</small>'});
+  });
+}
+/* ---- QR OLVASÓ ----
+   Mit csinál: kamerával beolvassa az adatlap QR-kódját és megnyitja az adatlapot.
+   A böngésző beépített BarcodeDetector API-ját használja. */
+/* ---------- QR OLVASÓ ----------
+   A böngésző beépített BarcodeDetector API-ját használja (Chrome Androidon és asztali Chrome-ban). */
+A.qrScan=async()=>{
+  if(!('BarcodeDetector' in window))return toast('Ez a böngésző nem tud QR-t olvasni (Chrome ajánlott)','err');
+  modal(`<h2>▦ QR olvasó</h2><video id="qrv" autoplay playsinline style="width:100%;border-radius:10px;background:#000"></video><small>Tartsd a kódot a kamera elé.</small><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn" onclick="A.qrStop();A.mx()">Mégse</button></div>`);
+  try{
+    S.qst=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    const v=$('#qrv');v.srcObject=S.qst;await v.play();
+    const det=new BarcodeDetector({formats:['qr_code']});
+    S.qtm=setInterval(async()=>{
+      try{
+        const r=await det.detect(v);if(!r.length)return;
+        const code=(r[0].rawValue||'').replace(/^RAZA:/,'').trim();
+        A.qrStop();A.mx();
+        const mm=S.machines.find(x=>x.code===code||x.id===code);
+        const tt=S.templates.find(x=>x.code===code||x.id===code);
+        if(mm)A.open('machines',mm.id);else if(tt)A.open('templates',tt.id);else toast('Nincs ilyen adatlap: '+code,'err');
+      }catch(e){}
+    },400);
+  }catch(e){toast('Kamera nem érhető el: '+e.message,'err');A.mx()}
+};
+A.qrStop=()=>{clearInterval(S.qtm);if(S.qst)S.qst.getTracks().forEach(t=>t.stop());S.qst=null};
+
+/* ---------- KÁRTYA SAJÁT IKON ----------
+   Az Admin a kártya ikonját emojiként vagy saját képként adhatja meg. */
+A.ti2='';
+A.cIcon=async e=>{const f=e.target.files[0];if(f){A.ti2=await compress(f,128,.8);toast('Ikon kiválasztva')}};
+
+/* ---- ESEMÉNYLOG ----
+   Mit csinál: a fontos műveleteket a 'logs' gyűjteménybe írja. Csak Admin olvashatja. */
+/* ---------- ESEMÉNYLOG ----------
+   Minden fontos művelet (belépés, mentés, törlés, rang, hibajelentés, visszatöltés) bekerül a logs gyűjteménybe.
+   Csak Admin látja. */
+function addLog(a){
+  if(!S.u)return;
+  setDoc(doc(collection(db,'logs')),{ts:Date.now(),who:S.p?.name||S.u.email||'?',role:S.p?.role||'',a}).catch(()=>{});
+}
+function logHtml(){
+  const l=(S.logs||[]).slice().sort((x,y)=>y.ts-x.ts).slice(0,150);
+  return `<div style="max-height:260px;overflow:auto">${l.map(x=>`<div class="item" style="cursor:default;display:block;padding:6px 8px"><small>${new Date(x.ts).toLocaleString('hu-HU')} • <b>${esc(x.who)}</b> ${esc(x.role||'')}</small><div>${esc(x.a)}</div></div>`).join('')||'<small>Még nincs esemény.</small>'}</div>`;
+}
+/* ---- APK ----
+   Mit csinál: ha van raza_tech.apk a repóban, letölti. */
+/* ---------- APK LETÖLTÉS ----------
+   Ha a repóban van raza_tech.apk, a gomb letölti; ha nincs, útmutatót ad. */
+A.apk=async()=>{
+  try{const r=await fetch('raza_tech.apk',{method:'HEAD'});if(r.ok){const a=document.createElement('a');a.href='raza_tech.apk';a.download='RAza_Tech.apk';a.click();return}}catch(e){}
+  modal('<h2>📦 APK</h2><p style="margin-bottom:10px">Az APK fájl még nincs feltöltve a repóba. Ha elkészült, <b>raza_tech.apk</b> néven töltsd fel ugyanabba a mappába, és ez a gomb onnan indítja a letöltést.</p><button class="btn p" onclick="A.mx()">Rendben</button>');
+};
+
+/* ---------- FOTÓ FELISMERÉS (adatlap) ----------
+   Mit csinál: a képről böngészős szövegfelismerővel (Tesseract.js) olvas, majd a
+   felismert értékeket (U, I, W, µF, fordulat, csapágy) ajánlja a mezőkbe.
+   Korlát: nyomtatott, tiszta címkét ért jól; kézírást és halvány képet nem.
+   Az ajánlott adatokat mentés előtt ellenőrizni kell. */
+let tessP=null;
+function loadTess(){
+  if(window.Tesseract)return Promise.resolve();
+  if(tessP)return tessP;
+  tessP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=res;s.onerror=()=>{tessP=null;rej(new Error('OCR könyvtár nem tölthető be (net?)'))};document.head.append(s)});
+  return tessP;
+}
+// Szövegből kiszedi az ismert mintákat. Csak az egyértelműeket veszi át.
+function parseSpec(t){
+  const out=[],add=(k,v)=>out.push({key:k,value:v});
+  const g=re=>{const x=t.match(re);return x?x[1].replace(',','.'):null};
+  const U=g(/\bU\s*[=:]?\s*(\d{2,3})\s*V/i);if(U)add('Feszültség U',U+' V');
+  const I=g(/\bI\s*[=:]?\s*(\d+[,.]?\d*)\s*A\b/i);if(I)add('Áram I',I+' A');
+  const W=g(/(\d{1,5}(?:[,.]\d+)?)\s*W\b/);if(W)add('Teljesítmény',W+' W');
+  const R=g(/(\d{3,5})\s*(?:rpm|1\/min|ford)/i);if(R)add('Fordulat',R+' rpm');
+  const C=g(/(\d+(?:[,.]\d+)?)\s*(?:uF|µF|μF)/i);if(C)add('Kondenzátor',C+' µF');
+  const B=[...new Set([...t.matchAll(/\b(6\d{3})(?:-2Z|-2RS)?\b/g)].map(x=>x[1]))];if(B.length)add('Csapágy',B.join(' / '));
+  return out;
+}
+A.ocr=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  toast('Képfelismerés… (első alkalommal lassabb)');
+  try{
+    await loadTess();
+    const r=await Tesseract.recognize(f,'eng');   // a számok és mértékegységek angolul is jól felismerhetők
+    const txt=(r.data.text||'').trim();
+    const got=parseSpec(txt);
+    got.forEach(x=>S.draft.fields.push(x));        // csak az egyértelmű találatok
+    S.draft.note=(S.draft.note?S.draft.note+'\n':'')+'[Felismert szöveg a fotóról]\n'+txt;
+    main();
+    toast(got.length?('Felismerve: '+got.length+' adat. Ellenőrizd!'):'Nem találtam egyértelmű adatot, a szöveg a jegyzetbe került.','success');
+  }catch(x){toast(errMsg(x),'err')}
+};
+
+/* ---- JELENLÉT (online pötty) ----
+   Mit csinál: percenként frissíti a dir/<uid> dokumentumot. Ha az utolsó frissítés 2,5 percnél régebbi, offline. */
+function beat(){if(!S.u||!S.p)return;setDoc(doc(db,'dir',S.u.uid),{uid:S.u.uid,name:S.p.name,ts:Date.now()},{merge:true}).catch(()=>{})}
+const online=u=>Date.now()-(u.ts||0)<150000;
+window.addEventListener('focus',beat);document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat()});
+setInterval(()=>{beat();if(S.view==='chat')chatUsers()},30000);
+
+/* ---- APK ELLENŐRZÉS ----
+   Mit csinál: egyszer megnézi, van-e raza_tech.apk a repóban. Csak akkor mutatja a 📦 APK gombot. */
+S.apkOk=false;
+fetch('raza_tech.apk',{method:'HEAD'}).then(r=>{if(r.ok){S.apkOk=true;$('#hdr')?.remove();render()}}).catch(()=>{});
+
+/* ---- KUKA, VISSZAÁLLÍTÁS, VISSZAVONÁS ----
+   Mit csinál:
+   • Törlés: az adatlap a kukába kerül (deletedAt mező), 5 napig visszaállítható.
+     5 nap után az app véglegesen törli. Admin bármikor ürítheti a kukát.
+   • ↶ / ↷: a munkamenet alatt visszavonja vagy újra alkalmazza a mentéseket, törléseket és visszaállításokat.
+     (Az előzmény a böngésző munkamenetében él, újratöltéskor törlődik.) */
+const DAY=864e5;
+const CHAT_DAYS=5; // a csevegés üzenetei (szöveg és kép) ennyi nap után törlődnek
+// Az Admin indításakor törli a CHAT_DAYS napnál régebbi üzeneteket
+function purgeChat(){
+  if(!isAdmin())return;
+  unsubs.push(onSnapshot(query(collection(db,'chat'),where('ts','<',Date.now()-CHAT_DAYS*DAY)),s=>{
+    s.docs.forEach(d=>deleteDoc(doc(db,'chat',d.id)).catch(()=>{}));
+  },()=>{}));
+}
+// Az eseménylog 2 napnál régebbi bejegyzéseit törli (csak Admin, a törlés a szabályok szerint engedett)
+function purgeLogs(){
+  if(!isAdmin())return;
+  unsubs.push(onSnapshot(query(collection(db,'logs'),where('ts','<',Date.now()-2*DAY)),s=>{
+    s.docs.forEach(d=>deleteDoc(doc(db,'logs',d.id)).catch(()=>{}));
+  },()=>{}));
+}
+A.trashView=()=>A.go('trash');
+// Admin kézzel törli az eseménylog összes bejegyzését
+A.logClear=async()=>{
+  if(!isAdmin()||!confirm('Törlöd az eseménylog összes bejegyzését?'))return;
+  const ids=(S.logs||[]).map(x=>x.id);
+  let hiba=null;
+  for(const id of ids)try{await deleteDoc(doc(db,'logs',id))}catch(e){hiba=e}
+  if(hiba)return toast('Nem sikerült a törlés: '+errMsg(hiba)+' (ellenőrizd a Firestore szabályokat: logs → allow delete)','err');
+  S.logs=[];soft();toast('Az eseménylog törölve');
+};
+S.tm=[];S.tt=[];S.us=[];S.rs=[];
+// Gyűjtemény figyelése: az aktív és a kukában lévő elemeket külön tartja
+function LS(col,k){
+  unsubs.push(onSnapshot(collection(db,col),s=>{
+    const a=s.docs.map(d=>({...d.data(),id:d.id}));
+    S[k]=a.filter(x=>!x.deletedAt);
+    if(k==='machines')S.tm=a.filter(x=>x.deletedAt);else S.tt=a.filter(x=>x.deletedAt);
+    soft();
+  },e=>toast(errMsg(e),'err')));
+}
+// Az 5 napnál régebbi kukás elemeket véglegesen törli
+async function purgeOld(){
+  if(!canEdit())return;
+  const lim=Date.now()-5*DAY;
+  for(const [c,arr] of [['machines',S.tm],['templates',S.tt]])
+    for(const x of arr)if(x.deletedAt<lim)try{await deleteDoc(doc(db,c,x.id))}catch(e){}
+}
+function recUndo(col,id,before,after){S.us.push({col,id,before,after});if(S.us.length>50)S.us.shift();S.rs=[]}
+// Egy állapot visszaírása (st=null: az elem eltávolítása = kukába tétel)
+async function applyState(col,id,st){
+  try{
+    if(st)return await setDoc(doc(db,col,id),st);
+    const x=[...S.machines,...S.templates].find(y=>y.id===id)||(col==='machines'?S.tm:S.tt).find(y=>y.id===id);
+    if(x)await setDoc(doc(db,col,id),{...x,deletedAt:Date.now(),deletedBy:S.p?.name||''});
+  }catch(e){toast(errMsg(e),'err')}
+}
+A.undo=async()=>{const e=S.us.pop();if(!e)return toast('Nincs visszavonható művelet');S.rs.push(e);await applyState(e.col,e.id,e.before);toast('Visszavonva ↶');};
+A.redo=async()=>{const e=S.rs.pop();if(!e)return toast('Nincs előrelépés');S.us.push(e);await applyState(e.col,e.id,e.after);toast('Előrelépve ↷');};
+// Törlés: nem véglegesen, hanem a kukába kerül
+A.del=async()=>{
+  if(!confirm('A törölt adatlap a kukába kerül, 5 napig visszaállítható. Törlöd?'))return;
+  const x=cur();if(!x)return;
+  const before=JSON.parse(JSON.stringify(x));
+  const after={...before,deletedAt:Date.now(),deletedBy:S.p.name};
+  try{await setDoc(doc(db,S.col,S.mid),after);recUndo(S.col,S.mid,before,after);addLog('Kukába téve: '+x.name);toast('A kukába került (5 napig visszaállítható)');A.back()}
+  catch(e){toast(errMsg(e),'err')}
+};
+A.trRestore=async(c,id)=>{
+  const x=(c==='machines'?S.tm:S.tt).find(y=>y.id===id);if(!x)return;
+  const {deletedAt,deletedBy,...rest}=x;
+  try{await setDoc(doc(db,c,id),rest);recUndo(c,id,x,rest);addLog('Visszaállítva a kukából: '+rest.name);toast('Visszaállítva')}
+  catch(e){toast(errMsg(e),'err')}
+};
+A.trPurge=async(c,id)=>{if(!isAdmin()||!confirm('Véglegesen törlöd? Ezt nem lehet visszavonni.'))return;try{await deleteDoc(doc(db,c,id));addLog('Véglegesen törölve');toast('Végleg törölve')}catch(e){toast(errMsg(e),'err')}};
+A.trashEmpty=async()=>{
+  if(!isAdmin()||!confirm('Kiüríted az egész kukát? Ezt nem lehet visszavonni.'))return;
+  for(const [c,arr] of [['machines',S.tm],['templates',S.tt]])for(const x of arr)try{await deleteDoc(doc(db,c,x.id))}catch(e){}
+  addLog('Kuka kiürítve');toast('A kuka kiürült');
+};
+function trashH(){
+  if(!canEdit())return '<div class="panel">A kuka Tag és Admin rangtól érhető el.</div>';
+  const all=[...S.tm.map(x=>({...x,_c:'machines'})),...S.tt.map(x=>({...x,_c:'templates'}))].sort((a,b)=>b.deletedAt-a.deletedAt);
+  return `<div class="panel"><div class="row sp"><h2>🗑 Kuka – ${all.length} elem</h2>${isAdmin()&&all.length?`<button class="btn d" onclick="A.trashEmpty()">Kuka ürítése</button>`:''}</div>
+    <small>A törölt adatlapok 5 napig visszaállíthatók, utána automatikusan véglegesen törlődnek.</small>
+    ${all.map(x=>{const left=Math.max(0,Math.ceil((x.deletedAt+5*DAY-Date.now())/DAY));return `<div class="item" style="cursor:default"><div><b>${esc(x.name)}</b><div style="font-size:.78rem;color:var(--mu)">törölte: ${esc(x.deletedBy||'?')} • ${new Date(x.deletedAt).toLocaleString('hu-HU')} • még ${left} nap</div></div><div class="row"><button class="btn" onclick="A.trRestore('${x._c}','${x.id}')">↩ Visszaállítás</button>${isAdmin()?`<button class="btn d" onclick="A.trPurge('${x._c}','${x.id}')">Végleg</button>`:''}</div></div>`}).join('')||'<small>A kuka üres.</small>'}
+  </div>`;
+}
+
+/* ---- FORGÓRÉSZ TEKERCSELÉSI MINTA ----
+   Mit csinál: horonysor (max 20), szeletsor (a férő hely szerint), színes tekercskeretek
+   a lépés alapján, sárga referenciavonal, kék kiegyenlítő (kezdő-, végszelet, minden n-edik),
+   szeletfeliratok (függőlegesen), és három dinamikus blokk (tekerési, vas, tengely adatok).
+   Blokkok: a "+ sor" új sort, a "+ négyzet" új mezőt ad a sorhoz. */
+const ROTOR_COL=['#e11d48','#16a34a','#2563eb','#f59e0b','#7c3aed','#0891b2','#db2777','#65a30d'];
+const ROTOR_T=[['V','V'],['H','H'],['Berman','Berman'],['Egyéb','Egyéb']];
+function rotorDef(){return {slots:12,slices:24,step:'1-5',frames:2,turns:'17',dir:'jobb',wdir:'balról jobbra',wire:'0,50',type:'V',eqFrom:'1',eqTo:'',eqEvery:'',yellow:'0',sl:{},
+  blocks:{tek:[[{l:'Huzal ⌀',v:''},{l:'Kiegyenlítő lépése',v:''}]],vas:[[{l:'Horony szám',v:''},{l:'Vas átmérő',v:''},{l:'Vas hossz',v:''}]],ten:[[{l:'Tengely átmérő',v:''}]]}}}
+function rotorSvg(r){
+  const n=Math.max(1,Math.min(20,parseInt(r.slots)||12)),k=Math.max(1,Math.min(120,parseInt(r.slices)||24));
+  const W=Math.max(380,Math.max(n,k)*30+60),H=345;
+  const sx=i=>40+(i-.5)*(W-80)/n, cx=j=>40+(j-.5)*(W-80)/k;
+  const p=Math.max(1,parseInt(String(r.step||'1').split(/[-–]/).pop())||1);
+  const fr=Math.max(1,Math.min(8,parseInt(r.frames)||1));
+  let g='';
+  for(let i=1;i<=n;i++)g+=`<rect x="${sx(i)-7}" y="60" width="14" height="110" fill="#7a7a7a"/><text x="${sx(i)}" y="52" font-size="11" text-anchor="middle" fill="#555">${i}</text>`;
+  for(let j=1;j<=k;j++){const lab=(r.sl&&r.sl[j])||'';g+=`<rect x="${cx(j)-6}" y="250" width="12" height="54" fill="#fff" stroke="#000"/><text x="${cx(j)}" y="322" font-size="10" text-anchor="middle">${j}</text>${lab?`<text transform="translate(${cx(j)+3},300) rotate(-90)" font-size="11" font-weight="700">${esc(lab)}</text>`:''}`}
+  for(let f=0;f<fr;f++){const a=(f%n)+1,b=((a-1+p)%n)+1;const sa=Math.round((a-1)*k/n)+1,sb=Math.round((b-1)*k/n)+1;const c=ROTOR_COL[f%ROTOR_COL.length];g+=`<polyline fill="none" stroke="${c}" stroke-width="3" points="${cx(sa)},250 ${sx(a)},62 ${sx(b)},62 ${cx(sb)},250"/>`}
+  const y=parseFloat(String(r.yellow||'0').replace(',','.'))||0,yx=40+(y-.5)*(W-80)/k;
+  g+=`<line x1="${yx}" y1="40" x2="${yx}" y2="318" stroke="#facc15" stroke-width="3"/>`;
+  const ef=parseInt(r.eqFrom)||1,et=parseInt(r.eqTo)||ef,ee=parseInt(r.eqEvery)||1;
+  if(r.eqTo){g+=`<line x1="${cx(ef)}" y1="332" x2="${cx(et)}" y2="332" stroke="#0ea5e9" stroke-width="3"/>`;for(let j=ef;j<=et;j+=ee)g+=`<circle cx="${cx(j)}" cy="332" r="3" fill="#0ea5e9"/>`}
+  g=`<path d="M ${W*.15} 22 Q ${W/2} -2 ${W*.85} 22" stroke="#000" fill="none" stroke-width="2"/><text x="${W/2}" y="14" font-size="12" text-anchor="middle">${r.dir==='bal'?'balra halad':'jobbra halad'}</text>`+g;
+  g+=`<text x="10" y="${H-4}" font-size="11">tekercselés: ${esc(r.wdir||'')}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">${g}</svg>`;
+}
+function rotorPrev(){const e=$('#rsvg');if(e)e.innerHTML=rotorSvg(S.draft.rotor)}
+A.RT=(k,v)=>{S.draft.rotor[k]=v;rotorPrev()};
+A.RS=(j,v)=>{const r=S.draft.rotor;r.sl=r.sl||{};r.sl[j]=v;rotorPrev()};
+A.RB=(k,ri,ci,f,v)=>{S.draft.rotor.blocks[k][ri][ci][f]=v};
+A.RCell=(k,ri)=>{S.draft.rotor.blocks[k][ri].push({l:'',v:''});main()};
+A.RRow=(k,ri)=>{S.draft.rotor.blocks[k].splice(ri,1);main()};
+A.RNew=k=>{S.draft.rotor.blocks[k].push([{l:'',v:''}]);main()};
+A.newRotor=()=>{S.col='templates';S.draft=newDraft({kind:'rotor',name:'Forgórész minta'});S.draft.rotor=rotorDef();S.draft.cat=null;S.draft.sub=null;S.draft.id='i'+Date.now();S.edit=true;S.view='machine';S.mid=S.draft.id;hist.push({v:'home',cat:S.cat,sub:S.sub,col:'machines',mid:null});main()};
+function rBlockEdit(k,t){const b=S.draft.rotor.blocks[k]||[];
+  return `<div class="panel" style="margin-top:10px"><h2>${t}</h2>${b.map((row,ri)=>`<div class="row" style="margin-bottom:8px;align-items:flex-end">${row.map((c,ci)=>`<div style="min-width:120px;flex:1"><input class="fc" style="font-size:.8rem;font-weight:700;padding:5px" value="${esc(c.l)}" placeholder="címke" oninput="A.RB('${k}',${ri},${ci},'l',this.value)"><input class="fc" value="${esc(c.v)}" placeholder="érték" oninput="A.RB('${k}',${ri},${ci},'v',this.value)"></div>`).join('')}<button class="btn" onclick="A.RCell('${k}',${ri})">+ négyzet</button><button class="btn d" onclick="A.RRow('${k}',${ri})">✕ sor</button></div>`).join('')}<button class="btn" onclick="A.RNew('${k}')">+ sor hozzáadása</button></div>`}
+function rotorEditHtml(){
+  const d=S.draft,r=d.rotor;
+  const f=(l,k,ph,t='text')=>`<div style="flex:1;min-width:130px"><label>${l}</label><input class="fc" type="${t}" value="${esc(r[k]??'')}" placeholder="${ph}" oninput="A.RT('${k}',this.value)"></div>`;
+  const sel=(l,k,o)=>`<div style="flex:1;min-width:130px"><label>${l}</label><select class="fc" onchange="A.RT('${k}',this.value)">${o.map(([v,n])=>`<option value="${v}" ${r[k]===v?'selected':''}>${n}</option>`).join('')}</select></div>`;
+  const nS=Math.min(120,parseInt(r.slices)||24);
+  let lab='';for(let j=1;j<=nS;j++)lab+=`<div><small>${j}.</small><input class="fc" style="padding:4px;font-size:.8rem" value="${esc((r.sl||{})[j]||'')}" oninput="A.RS(${j},this.value)"></div>`;
+  return `<div class="panel"><h2>Forgórész minta ${d.isNew?'létrehozása':'szerkesztése'}</h2>
+  <label>Megnevezés</label><input class="fc" value="${esc(d.name)}" oninput="S.draft.name=this.value">
+  <label>Tagek (vesszővel)</label><input id="tagIn" class="fc" value="${esc(d.tags.join(', '))}" oninput="S.draft.tags=A.parse(this.value)">
+  <h2 style="margin-top:12px">Tekercselési alapadatok</h2>
+  <div class="row">${f('Horony száma (max 20)','slots','12','number')}${f('Szelet száma (a férő hely szerint)','slices','24','number')}${f('Lépés (pl. 1-7)','step','1-5')}${f('Keretek száma','frames','2','number')}</div>
+  <div class="row">${f('Menet szám','turns','17')}${f('Huzal ⌀ (mm)','wire','0,50')}${sel('Haladási irány','dir',[['jobb','jobb'],['bal','bal']])}${sel('Tekerési irány','wdir',[['balról jobbra','balról jobbra'],['jobbról balra','jobbról balra']])}</div>
+  <div class="row">${sel('Tekercselés fajtája','type',ROTOR_T)}${f('Kiegyenlítő: kezdő szelet','eqFrom','1','number')}${f('Kiegyenlítő: végső szelet','eqTo','','number')}${f('Minden hanyadik szeletben','eqEvery','','number')}</div>
+  <div class="row">${f('Sárga referenciavonal (szelet, pl. 0 / 0,5 / 1,5)','yellow','0')}</div>
+  <h2 style="margin-top:12px">Szeletfeliratok (függőlegesen jelennek meg)</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px">${lab}</div>
+  <h2 style="margin-top:12px">Előnézet</h2><div id="rsvg" style="background:#fff;border-radius:12px;padding:6px">${rotorSvg(r)}</div>
+  ${rBlockEdit('tek','Tekerési adatok')}${rBlockEdit('vas','Vas adatok')}${rBlockEdit('ten','Tengely adatok')}
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" onclick="A.cancel()">Mégse</button><button class="btn g" onclick="A.save()">💾 Mentés</button></div></div>`;
+}
+function rotorViewHtml(m){
+  const r=m.rotor||rotorDef();
+  const bl=(k,t)=>((r.blocks||{})[k]||[]).length?`<h3 style="margin:10px 0 4px">${t}</h3>`+r.blocks[k].map(row=>`<table>${row.map(c=>`<tr><td>${esc(c.l)}</td><td>${esc(c.v)}</td></tr>`).join('')}</table>`).join(''):'';
+  return `<div class="panel"><div class="qrb" style="float:right;margin:0 0 8px 12px;text-align:center"></div><div class="row sp"><h2>${esc(m.name)}</h2><div class="row"><button class="btn" onclick="A.full()">⛶ Teljes nézet</button><button class="btn" onclick="A.prn()">🖨 Nyomtatás</button>${canEdit()?'<button class="btn p" onclick="A.edit()">✎ Szerkesztés</button>':''}</div></div>
+  <div>${tagsHtml(m.tags)}</div>
+  <div style="background:#fff;border-radius:12px;padding:6px">${rotorSvg(r)}</div>
+  <table>${[['Horony',r.slots],['Szelet',r.slices],['Lépés',r.step],['Keretek',r.frames],['Menet',r.turns],['Haladási irány',r.dir],['Tekerési irány',r.wdir],['Huzal ⌀',r.wire],['Fajta',r.type],['Kiegyenlítő',`${r.eqFrom||'–'} → ${r.eqTo||'–'}, minden ${r.eqEvery||'–'}. szelet`]].map(([a,b])=>`<tr><td>${a}</td><td><b>${esc(b??'')}</b></td></tr>`).join('')}</table>
+  ${bl('tek','Tekerési adatok')}${bl('vas','Vas adatok')}${bl('ten','Tengely adatok')}
+  ${m.note?`<div class="res" style="white-space:pre-wrap;background:var(--soft)">${esc(m.note)}</div>`:''}</div>`;
+}
+
+Object.assign(window,{S,main});
+render();
+</script></body></html>
